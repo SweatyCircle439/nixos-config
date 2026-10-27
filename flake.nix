@@ -1,0 +1,72 @@
+{
+    inputs.nixpkgs.url = github:NixOS/nixpkgs/nixos-26.05;
+    inputs.helium.url = "github:tomsch/helium-nix";
+    inputs.literate-waffle = {
+        url = "git+ssh://git@github.com/SweatyCircle439/literate-waffle";
+        flake = false;
+    };
+    inputs.nix-minecraft.url = "github:Infinidoge/nix-minecraft";
+    inputs.sops-nix.url = "github:Mic92/sops-nix";
+    inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    outputs = { self, nixpkgs, sops-nix, nix-minecraft, ... }@attrs:
+    {
+        nixosConfigurations.jeoma = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = attrs;
+            modules = [ ./hosts/jeoma/configuration.nix ];
+        };
+        nixosConfigurations.mcserver = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = attrs;
+            modules = [
+                ./hosts/mcserver/configuration.nix
+                sops-nix.nixosModules.sops
+                nix-minecraft.nixosModules.minecraft-servers
+                {
+                    nixpkgs.overlays = [
+                        nix-minecraft.overlay
+                    ];
+                }
+            ];
+        };
+        nixosConfigurations.literate-waffle = nixpkgs.lib.nixosSystem {
+            system = "aarch64-linux";
+            specialArgs = attrs;
+            modules = [
+                ./hosts/literate-waffle/configuration.nix
+                {
+                    nixpkgs.overlays = [
+                        (final: prev: {
+                            bun = prev.bun.overrideAttrs (old: {
+                                postPhases = builtins.filter
+                                    (phase: phase != "postPatchelf")
+                                    old.postPhases;
+                            });
+                        })
+                    ];
+                }
+            ];
+        };
+
+        nixosConfigurations.literate-waffle-image = nixpkgs.lib.nixosSystem {
+            system = "aarch64-linux";
+            specialArgs = attrs;
+            modules = [
+                ./hosts/literate-waffle/configuration.nix
+                "${nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64.nix"
+                {
+                    nixpkgs.overlays = [
+                        (final: prev: {
+                            bun = prev.bun.overrideAttrs (old: {
+                                postPhases = builtins.filter
+                                    (phase: phase != "postPatchelf")
+                                    old.postPhases;
+                            });
+                        })
+                    ];
+                }
+            ];
+        };
+    };
+}
