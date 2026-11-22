@@ -4,7 +4,7 @@
     imports = [
         ./proxy.nix
         ./djomc.nix  
-    ]; 
+    ];
 
     services.minecraft-servers = {
         enable = true;

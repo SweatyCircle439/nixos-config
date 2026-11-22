@@ -208,6 +208,21 @@ let
     };
     paperGlobalYaml = (pkgs.formats.yaml {}).generate "paper-global.yml" paperConfig;
 
+    luckPermsConfig = {
+        server = "djomc";
+        use-server-uuid-cache = true;
+        enable-ops = false;
+        allow-invalid-usernames = true;
+        storage-method = "mariadb";
+        data = {
+            address = "127.0.0.1:3306";
+            database = "luckperms";
+            username = "luckperms";
+            password = config.sops.placeholder.mariadb_luckperms;
+        };
+    };
+    luckPermsYaml = (pkgs.formats.yaml {}).generate "config.yml" luckPermsConfig;
+
     customOreGenConf = {
         enable-stone-generator = true;
         enable-particle-effect = true;
@@ -258,6 +273,12 @@ in
         group = "minecraft";
         mode = "0440";
     };
+    sops.templates."luckperms-djomc.yml" = {
+        content = builtins.readFile luckPermsYaml;
+        owner = "minecraft";
+        group = "minecraft";
+        mode = "0440";
+    };
 
     services.minecraft-servers.servers.djomc = {
         enable = true;
@@ -304,16 +325,16 @@ in
                 sha512 = "62iKMMUHojTRO9qZwfrlmY4sn+0JC7MpYRSs3soneRSOtkb3LBiYUHBhjuvioNW2xvgUY/Gl/2AMS/LT2stgrA==";
             };
             "plugins/EssentialsXSpawn.jar" = pkgs.fetchurl {
-                url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXSpawn-2.22.1-dev+27-e70bdb8.jar";
-                sha512 = "4stO+uFO+SxLCTr8AZn+uu/WCEFHq49qkoypq8qjobk65PuKdPOntRnH+OMIFuVav7GuDvhRsaBsn8yWzN3Z6A==";
+                url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXSpawn-2.22.1-dev+28-f8724e2.jar";
+                sha256 = "1qy6ihdx071dn044y1qd23p1fwa4nbb69ipknbs794msqcp3yz3h";
             };
             "plugins/EssentialsXChat.jar" = pkgs.fetchurl {
-                url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXChat-2.22.1-dev+27-e70bdb8.jar";
-                sha512 = "S+FO6WT8vvIWG6o9UvT2TTrB4LkMgeiSPKRmsMKDe2uQ7idtgxbWX2+yjCqLR43mR+4V7sTY3aD1xY+MzNJTrg==";
+                url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXChat-2.22.1-dev+28-f8724e2.jar";
+                sha256 = "0qdrcrkac9rxsj9zxqg01sb6aq34v214s6g67kxw07dwl3lvv823";
             };
             "plugins/EssentialsX.jar" = pkgs.fetchurl {
-                url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsX-2.22.1-dev+27-e70bdb8.jar";
-                sha256 = "0g33cpna1z3ipgs0x2a1qrmznzk2x4zklsv4mx5d33323pzyx7m7";
+                url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsX-2.22.1-dev+28-f8724e2.jar";
+                sha256 = "0aarv6mrj6918f3hjagqdk3k7n3jf9x0gg8nwn0mv920gkmiz2jv";
             };
             "plugins/CustomOreGen.jar" = pkgs.fetchurl {
                 url = "https://cdn.modrinth.com/data/WjzaSIyu/versions/AMUJ2fNz/CustomOreGen-1.3.40-SNAPSHOT.jar";
@@ -350,6 +371,7 @@ in
 
             "plugins/CustomOreGen/config.yml" = customOreGenYaml;
             "plugins/Essentials/config.yml" = essentialsYaml;
+            "plugins/LuckPerms/config.yml" = config.sops.templates."luckperms-djomc.yml".path;
         };
     };
 }

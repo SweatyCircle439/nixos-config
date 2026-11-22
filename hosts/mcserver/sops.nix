@@ -16,6 +16,26 @@
                 owner = "minecraft";
                 group = "minecraft";
             };
+            garage_admin_token = {
+                owner = "garage";
+                group = "garage";
+            };
+            garage_rpc_token = {
+                owner = "garage";
+                group = "garage";
+            };
+            mariadb_weaponmechanics = {
+                owner = "minecraft";
+                group = "minecraft";
+            };
+            mariadb_luckperms = {
+                owner = "minecraft";
+                group = "minecraft";
+            };
+            cloudflare_acme = { };
+            ca_intermediate_key = {};
+            ca_intermediate_pass = {};
+            deployment_aws_credentials = {};
         };
     };
 }

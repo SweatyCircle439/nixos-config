@@ -2,9 +2,13 @@
 
 let
     ratholeConf = {
-        client.services.mcbedrock.token = config.sops.placeholder.rattenhol_secret;
+        client.services.mcbedrock_udp.token = config.sops.placeholder.rattenhol_secret;
+#        client.services.mcjava.token = config.sops.placeholder.rattenhol_secret;
+        client.services.mcbedrock_tcp.token = config.sops.placeholder.rattenhol_secret;
+#        client.services.http_insecure.token = config.sops.placeholder.rattenhol_secret;
+        client.services.http_secure.token   = config.sops.placeholder.rattenhol_secret;
     };
-    ratholeTOML = (pkgs.formats.TOML {}).generate "ratholeSecrets.toml" ratholeConf;
+    ratholeTOML = (pkgs.formats.toml {}).generate "ratholeSecrets.toml" ratholeConf;
 in {
     sops.templates."ratholeSecrets.toml" = {
         content = builtins.readFile ratholeTOML;
@@ -17,7 +21,14 @@ in {
                 credentialsFile = config.sops.secrets."cloudflare_tunnel_creds".path;
                 default = "http_status:404";
                 ingress = {
-                    "djomc.439te.ch" = "http://localhost:8100";           
+                    "*.439te.ch" = {
+                        service = "https://localhost:443";
+                        originRequest.noTLSVerify = true;
+                    };
+                    "*.cdn.439te.ch" = {
+                        service = "https://localhost:80";
+                        originRequest.noTLSVerify = true;
+                    };
                 };
             };
         };
@@ -29,9 +40,25 @@ in {
         settings = {
             client = {
                 remote_addr = "vps2.djoleden.nl:49153";
-                services.mcbedrock = {
+                services.mcbedrock_udp = {
                     local_addr = "127.0.0.1:19132";
                     type = "udp";
+                };
+#                services.mcjava = {
+#                    local_addr = "127.0.0.1:25565";
+#                    type = "tcp";
+#                };
+                services.mcbedrock_tcp = {
+                    local_addr = "127.0.0.1:443";
+                    type = "tcp";
+                };
+#                services.http_insecure = {
+#                    local_addr = "127.0.0.1:80";
+#                    type = "tcp";
+#                };
+                services.http_secure = {
+                    local_addr = "127.0.0.1:443";
+                    type = "tcp";
                 };
             };
         };
@@ -43,7 +70,7 @@ in {
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
         wantedBy = [ "multi-user.target"  ];
-        
+
         serviceConfig = {
             Type = "simple";
             User = "root";

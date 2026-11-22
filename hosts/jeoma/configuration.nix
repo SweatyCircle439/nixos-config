@@ -2,13 +2,15 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, helium, ... }:
+{ pkgs, helium, vieb-nix, ... }:
 
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./ttyreplace.nix
+      ./wsvpn.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -26,6 +28,7 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+#  networking.networkmanager.wifi.powersave = false;
   
   networking.nameservers = [ "1.1.1.1" "9.9.9.9" ];
   networking.dhcpcd.extraConfig = ''
@@ -59,6 +62,10 @@
   services.xserver.displayManager.lightdm.enable = true;
   services.xserver.desktopManager.cinnamon.enable = true;
 
+  # Enable the KDE Desktop Environment.
+  services.displayManager.sddm.enable = false;
+  services.desktopManager.plasma6.enable = false;
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
@@ -90,27 +97,35 @@
   programs.zsh = {
     enable = true;
     promptInit = ''
+      autoload -U colors && colors
+      setopt prompt_subst
       source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
       [[ ! -f /etc/p10k.zsh ]] || source /etc/p10k.zsh
+      #source /etc/devcontainers.zsh-theme
     '';
   };
+  #environment.etc."devcontainers.zsh-theme".source = ../../zsh/devcontainers.zsh-theme;
   environment.etc."p10k.zsh".source = ../../zsh/p10k.zsh;
 
   users.users."sweatycircle439" = {
+    shell = pkgs.zsh;
     isNormalUser = true;
     description = "SweatyCircle439";
     extraGroups = [ "networkmanager" "wheel" "dialout" "plugdev" "docker" ];
     hashedPassword = "$6$XrgrbCp5PW5gouyn$1qm.eW4ah4MTGyvl/rHNz/uxUMrMyqWMoQ3AymKljj523ftrC1cAcxsfMAJN8adXyk8tJS.4ZgEMV86UKnyZX1";
     packages =  
-      #let
-      #  zen-browser = import (builtins.fetchTarball "https://github.com/youwen5/zen-browser-flake/archive/master.tar.gz") {
-      #    inherit pkgs;
-      #  };
-      #in
+      let
+        zen-browser = import (builtins.fetchTarball {
+            url = "https://github.com/youwen5/zen-browser-flake/archive/master.tar.gz";
+            sha256 = "0bfzn0616by638djkvhwv69glnrbfbvk2n5ba11hy9nhc632ddbq";
+        }) {
+          inherit pkgs;
+        };
+      in
       with pkgs; [
         thunderbird
         obsidian
-        #zen-browser.default
+        zen-browser.default
         helium.packages.x86_64-linux.default
         pkgs.jetbrains.webstorm
         pkgs.linux-wallpaperengine
@@ -128,7 +143,11 @@
         pkgs.prismlauncher
         pkgs.vlc
         pkgs.ghostty
-	    pkgs.jetbrains.idea
+        pkgs.jetbrains.idea
+        pkgs.jetbrains.datagrip
+        pkgs.chromium
+        (vieb-nix.packagesFunc pkgs).vieb
+        pkgs.spotify
       ];
   };
 
@@ -154,7 +173,7 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    vim
     wget
     git
     pkgs.bun
@@ -169,7 +188,17 @@
     docker
     fuse2
     sops
+    minio-client
+    fzf
+    ripgrep
+    bat
+    nil
+    nixfmt
   ];
+
+#  boot.extraModprobeConfig = ''
+#    options iwlwifi power_save=0 11n_disable=1
+#  '';
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -212,11 +241,12 @@
 
   services.ollama = {
     enable = true;
-    package = pkgs.ollama-cuda;
+#    package = pkgs.ollama-cuda;
   };
 
   fonts.packages = with pkgs; [
     nerd-fonts.departure-mono
+    nerd-fonts.jetbrains-mono
   ];
 
   # Open ports in the firewall.

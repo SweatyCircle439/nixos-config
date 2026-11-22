@@ -8,15 +8,33 @@
     inputs.nix-minecraft.url = "github:Infinidoge/nix-minecraft";
     inputs.sops-nix.url = "github:Mic92/sops-nix";
     inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+    inputs.vieb-nix.url = "github:tejing1/vieb-nix";
+    inputs.vieb-nix.inputs.nixpkgs.follows = "nixpkgs";
+    inputs.home-manager = {
+        url = "github:nix-community/home-manager/release-26.05";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    outputs = { self, nixpkgs, sops-nix, nix-minecraft, ... }@attrs:
+    outputs = { self, nixpkgs, sops-nix, nix-minecraft, home-manager, ... }@attrs:
     {
         nixosConfigurations.jeoma = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
             specialArgs = attrs;
-            modules = [ ./hosts/jeoma/configuration.nix ];
+            modules = [
+                ./hosts/jeoma/configuration.nix
+                home-manager.nixosModules.default
+                sops-nix.nixosModules.sops
+                {
+                    home-manager = {
+                        useGlobalPkgs = true;
+                        useUserPackages = true;
+                        extraSpecialArgs = { inherit attrs; };
+                        users.sweatycircle439 = ./hosts/jeoma/home.nix;
+                    };
+                }
+            ];
         };
-        nixosConfigurations.mcserver = nixpkgs.lib.nixosSystem {
+        nixosConfigurations.dc0n1 = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
             specialArgs = attrs;
             modules = [

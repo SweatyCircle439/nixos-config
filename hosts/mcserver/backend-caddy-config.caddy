@@ -1,0 +1,27 @@
+439te.ch *.439te.ch *.cdn.439te.ch *.mc.439te.ch {
+        import defaults
+        tls /etc/caddy/quint/439te.ch.pem /etc/caddy/quint/439te.ch.key {
+                client_auth {
+                        mode verify_if_given
+                        trust_pool file {
+                                pem_file /etc/caddy/quint/439tech_rootca.crt
+                        }
+                }
+        }
+
+        map {http.request.tls.client.certificate_der_base64} {client_verified} {
+                "" "false"
+                default "true"
+        }
+
+        reverse_proxy https://127.0.0.1:48271 {
+                header_up Host {http.request.host}
+                header_up X-Client-Verified {client_verified}
+                header_up X-Client-DN {http.request.tls.client.subject}
+                transport http {
+                        versions 1.1
+                        tls_server_name {http.request.host}
+                        tls_client_auth /etc/caddy/quint/proxy.pem /etc/caddy/quint/proxy.key
+                }
+        }
+}

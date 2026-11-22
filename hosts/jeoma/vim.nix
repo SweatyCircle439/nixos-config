@@ -1,0 +1,120 @@
+{ config, lib, pkgs, ... }:
+
+{
+    home.file.".vim/coc-settings.json".text = builtins.toJSON {
+        languageserver.nix = {
+            command = "nil";
+            filetypes = [ "nix" ];
+            rootPatterns = [ "flake.nix" ".git" ];
+            settings.nil = {
+                formatting.command = [ "nixmft" ];
+                nix.flake.autoArchive = true;
+            };
+        };
+    };
+       
+    programs.vim = {
+        enable = true;
+        defaultEditor = true;
+        plugins = with pkgs.vimPlugins; [
+            vim-sensible
+            vim-fugitive
+            vim-commentary
+            (pkgs.vimUtils.buildVimPlugin {
+                pname = "vim-svelte-plugin";
+                version = "unstable";
+                src = pkgs.fetchFromGitHub {
+                    owner = "leafOfTree";
+                    repo = "vim-svelte-plugin";
+                    rev = "b698830180e3ea27a44a747238e0f1291b5a38d7";
+                    sha256 = "klUtok9i4suWAaQa2lE+ufrw9UPo8+I7fkMc9a7uv2g=";
+                };
+            })
+            coc-nvim
+            vim-javascript
+            yats-vim
+            copilot-vim
+            vim-css-color
+            vim-airline
+            vim-one
+            vim-SyntaxRange
+            fzf-vim
+        ];
+        extraConfig = ''
+            let g:coc_global_extensions = ['coc-json', 'coc-css', 'coc-html', 'coc-tsserver', 'coc-svelte', 'coc-tailwindcss', 'coc-git']
+            let g:mapleader = " "
+            syntax on
+            set tabstop=4
+            set shiftwidth=4
+            set expandtab
+            set number
+            " set relativenumber
+            set autoindent
+            set smartindent
+            filetype plugin indent on
+
+            highlight CocFloating guifg=#cdd6f4 guibg=#1e1e2e
+            highlight CocFloatBorder guifg=#585b70 guibg=#1e1e2e
+            highlight CocMenuSel guifg=#cdd6f4 guibg=#45475a
+            "source ~/.vim/theme.vim
+            colorscheme one
+            silent! AirlineTheme one
+            let g:fzf_colors =
+                \ { 'fg':      ['fg', 'Normal'],
+                \   'bg':      ['bg', 'Normal'],
+                \   'hl':      ['fg', 'Comment'],
+                \   'fg+':     ['fg', 'CursorLine', 'CursorColumn', 'Normal'],
+                \   'bg+':     ['bg', 'CursorLine', 'CursorColumn'],
+                \   'hl+':     ['fg', 'Statement'],
+                \   'info':    ['fg', 'PreProc'],
+                \   'border':  ['fg', 'Ignore'],
+                \   'prompt':  ['fg', 'Conditional'],
+                \   'pointer': ['fg', 'Exception'],
+                \   'marker':  ['fg', 'Keyword'],
+                \   'spinner': ['fg', 'Label'],
+                \   'header':  ['fg', 'Comment'] }
+
+            let g:vim_svelte_plugin_use_typescript = 1
+            let g:vim_svelte_plugin_load_full_syntax = 1
+            
+            set synmaxcol=0
+            set wildmenu
+            set hlsearch
+            set incsearch
+            set breakindent
+            set title
+            set termguicolors
+            set noshowmode
+            
+            let g:markdown_fenced_languages = ['bash=sh', 'css', 'html', 'js=javascript', 'ts=typescript', 'python']
+            packadd! editorconfig
+            let g:javascript_plugin_jsdoc = 1
+
+            function! s:show_documentation()
+                if index(['vim','help'], &filetype) >= 0
+                    execute 'h '.expand('<cword>')
+                else
+                    call CocActionAsync('doHover')
+                endif
+            endfunction
+            
+            noremap <silent> K :call <SID>show_documentation()<CR>
+            nmap <silent> gd <Plug>(coc-definition)
+            nmap <silent> gy <Plug>(coc-type-definition)
+            nmap <silent> gi <Plug>(coc-implementation)
+            nmap <silent> gr <Plug>(coc-references)
+            nmap <silent> gn <Plug>(coc-rename)
+            imap <silent> <S-Tab> <Nop>
+            inoremap <silent><expr> <Tab>
+                \ coc#pum#has_item_selected() ? coc#_select_confirm() :
+                \ exists('b:_copilot.suggestions') ? copilot#Accept("\<CR>") : ""
+            nnoremap <leader>r :Rg<cr>
+            nnoremap <leader>e :Files<cr>
+            nnoremap <leader>b :Buffers<cr>
+            nmap <silent> <leader>f <Plug>(coc-format)
+            xmap <silent> <leader>f <Plug>(coc-format-selected)
+            
+            let g:copilot_no_tab_map = v:true
+        '';
+    };
+}

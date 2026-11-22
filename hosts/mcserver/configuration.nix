@@ -11,18 +11,32 @@
       ./sops.nix
       ./forwarding.nix
       ./servers/main.nix
+      ./cdn.nix
+      ./caddy.nix
+      ./wsvpn.nix
+      ./deploy.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "dc0n1"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
   nix.settings.require-sigs = false;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    publish = {
+      enable = true;
+      addresses = true;
+      workstation = true;    
+    };
+  };
+
 
   services.logind.settings.Login.HandleLidSwitch = "ignore";
   services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
@@ -67,6 +81,8 @@
   users.users.sweatycircle439 = {
      isNormalUser = true;
      extraGroups = [ "wheel" "networkmanager" "minecraft" ]; # Enable ‘sudo’ for the user.
+     hashedPassword = "$6$XrgrbCp5PW5gouyn$1qm.eW4ah4MTGyvl/rHNz/uxUMrMyqWMoQ3AymKljj523ftrC1cAcxsfMAJN8adXyk8tJS.4ZgEMV86UKnyZX1";
+ 
      #packages = with pkgs; [
      #  tree
      #];
@@ -96,8 +112,8 @@
   services.openssh.enable = true;
 
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 22 ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall.allowedTCPPorts = [ 22 19132 3306 9000 4321 ];
+  networking.firewall.allowedUDPPorts = [ 19132 ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 

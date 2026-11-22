@@ -43,6 +43,7 @@ let
         "forced-hosts" = {
             "djomc.mc.439te.ch" = [ "djomc" ];
             "warcraft.mc.439te.ch" = [ "warcraft" ];
+            "192.168.1.236" = [ "djomc" ];
         };
 
         advanced = {
@@ -75,22 +76,81 @@ let
             "show-plugins" = false;
         };
     };
-
     velocityToml = (pkgs.formats.toml {}).generate "velocity.toml" velocityConfig;
+
+    luckPermsConfig = {
+        server = "proxy";
+        use-server-uuid-cache = true;
+        enable-ops = false;
+        allow-invalid-usernames = true;
+        storage-method = "mariadb";
+        data = {
+            address = "127.0.0.1:3306";
+            database = "luckperms";
+            username = "luckperms";
+            password = config.sops.placeholder.mariadb_luckperms;
+        };
+    };
+    luckPermsYaml = (pkgs.formats.yaml {}).generate "config.yml" luckPermsConfig;
+
+    geyserConfig = {
+        transport = "nethernet";
+        signaling = {
+            advertise-addresses = [ "204.2.64.25:19132" "2a05:2d01:0:4042:5054:ff:fe1c:f106" "bedrock.mc.439te.ch:19132" ];
+            stun-discovery = false;
+        };
+        java = {
+            auth-type = "floodgate";
+        };
+        gameplay = {
+            server-name = "439TECH MC";
+        };
+    };
+    geyserYaml = (pkgs.formats.yaml {}).generate "config.yml" geyserConfig;
 in
 {
+    sops.templates."luckperms-proxy.yml" = {
+        content = builtins.readFile luckPermsYaml;
+        owner = "minecraft";
+        group = "minecraft";
+        mode = "0440";
+    };
+
     services.minecraft-servers.servers.velocity = {
         enable = true;
         package = pkgs.velocityServers.velocity.override { jre_headless = pkgs.openjdk25_headless; };
 
         symlinks."velocity.toml" = velocityToml;
+
         symlinks."plugins/geyser.jar" = pkgs.fetchurl {
             url = "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/velocity";
-            sha256 = "0bgw9ff6nn0r0f2f6gpvgbqjnjmy2wq1q788sd2z7w1ibh7d9dl8";
+            sha256 = "MrXa5b8Q8f2fbYQSta47asM73/WKKOFjBAa9w1zXU3U=";
         };
         symlinks."plugins/floodgate.jar"= pkgs.fetchurl {
             url = "https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/velocity";
             sha256 = "07806yzi47pmy7x0syyh4sws7hkvzr5nsqpwan9g0zz35l13b634";
         };
+        symlinks."plugins/luckperms.jar"= pkgs.fetchurl {
+            url = "https://cdn.modrinth.com/data/Vebnzrzj/versions/tamnmXad/LuckPerms-Velocity-5.5.71.jar";
+            sha256 = "12m19xan4aj23352cdfky75g2inrbx295p06syj8gz999vpr5b53";
+        };
+
+        symlinks."plugins/luckperms/config.yml" = config.sops.templates."luckperms-proxy.yml".path;
+#        symlinks."plugins/Geyser-Velocity/config.yml" = geyserYaml;
     };
+
+    systemd.services.minecraft-server-velocity.environment.LD_LIBRARY_PATH = lib.makeLibraryPath [
+        pkgs.openssl
+    ];
+
+    systemd.services.minecraft-server-velocity.serviceConfig.RestrictAddressFamilies = [
+        "AF_UNIX"
+        "AF_INET"
+        "AF_INET6"
+        "AF_NETLINK"
+    ];
+
+#    systemd.services.minecraft-server-velocity.serviceConfig.ExecStartPre = lib.mkAfter [
+#        "+${pkgs.coreutils}/bin/install -D -m 0644 ${geyserYaml} /srv/minecraft/velocity/plugins/Geyser-Velocity/config.yml"
+#    ];
 }
