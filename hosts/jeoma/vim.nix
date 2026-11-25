@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
     home.file.".vim/coc-settings.json".text = builtins.toJSON {
@@ -41,7 +41,7 @@
             fzf-vim
         ];
         extraConfig = ''
-            let g:coc_global_extensions = ['coc-json', 'coc-css', 'coc-html', 'coc-tsserver', 'coc-svelte', 'coc-tailwindcss', 'coc-git']
+            let g:coc_global_extensions = ['coc-json', 'coc-css', 'coc-html', 'coc-tsserver', 'coc-svelte', 'coc-tailwindcss', 'coc-git', 'coc-eslint']
             let g:mapleader = " "
             syntax on
             set tabstop=4
@@ -115,6 +115,15 @@
             xmap <silent> <leader>f <Plug>(coc-format-selected)
             
             let g:copilot_no_tab_map = v:true
+
+            command! -nargs=+ GPR call GPR(<f-args>)
+
+            function! GPR(owner, repo, pr) abort
+                let l:jq = '.[] | "\(.path):\(.line // .original_line):\(.user.login): \(.body | gsub("\n";" "))"'
+                let l:cmd = 'gh api repos/' . a:owner . '/' . a:repo . '/pulls/' . a:pr . '/comments --paginate --jq ' . shellescape(l:jq)
+                cgetexpr system(l:cmd)
+                copen
+            endfunction
         '';
     };
 }

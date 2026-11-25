@@ -176,6 +176,7 @@
     vim
     wget
     git
+    gh
     pkgs.bun
     rclone
     python3
