@@ -7,7 +7,7 @@
             filetypes = [ "nix" ];
             rootPatterns = [ "flake.nix" ".git" ];
             settings.nil = {
-                formatting.command = [ "nixmft" ];
+                formatting.command = [ "nixfmt" "--indent=4" ];
                 nix.flake.autoArchive = true;
             };
         };
