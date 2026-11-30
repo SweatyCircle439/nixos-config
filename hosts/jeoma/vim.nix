@@ -2,7 +2,7 @@
 
 {
     home.file.".vim/coc-settings.json".text = builtins.toJSON {
-        languageserver.nix = {
+        languageserver.nil = {
             command = "nil";
             filetypes = [ "nix" ];
             rootPatterns = [
@@ -15,6 +15,20 @@
                     "--indent=4"
                 ];
                 nix.flake.autoArchive = true;
+            };
+        };
+        languageserver.nixd = {
+            command = "nixd";
+            fileTypes = [ "nix" ];
+            rootPatterns = [
+                "flake.nix"
+                ".git"
+            ];
+            settings.nixd = {
+                formatting.command = [
+                    "nixfmt"
+                    "--indent=4"
+                ];
             };
         };
         "diagnostic.virtualText" = true;

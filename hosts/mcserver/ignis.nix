@@ -33,6 +33,8 @@
             "args2env"
             "config=${config.sops.secrets.ignis_credentials.path}"
             "vfs-cache-mode=writes"
+            "s3-no-check-bucket=true"
+            "dir-cache-time=24h"
             "x-systemd.automount"
         ];
     };

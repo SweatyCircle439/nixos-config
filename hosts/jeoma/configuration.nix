@@ -224,6 +224,7 @@
         bat
         nil
         nixfmt
+        nixd
     ];
 
     #  boot.extraModprobeConfig = ''
