@@ -133,7 +133,7 @@ in
 
         symlinks."plugins/geyser.jar" = pkgs.fetchurl {
             url = "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/velocity";
-            sha256 = "MrXa5b8Q8f2fbYQSta47asM73/WKKOFjBAa9w1zXU3U=";
+            sha256 = "zusB623xR4j5w/LmuQEo8a1Z14Z+hClChTp/jxWtnJ8=";
         };
         symlinks."plugins/floodgate.jar" = pkgs.fetchurl {
             url = "https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/velocity";
