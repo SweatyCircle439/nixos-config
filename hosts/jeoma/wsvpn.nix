@@ -16,7 +16,7 @@
         };
         "wsvpn/config.yml" = {
             enable = true;
-            source = (pkgs.formats.yaml {}).generate "config.yml" {
+            source = (pkgs.formats.yaml { }).generate "config.yml" {
                 tunnel = {
                     set-default-gateway = false;
                     ping = {
@@ -38,7 +38,7 @@
             nameserver 1.1.1.1
         '';
     };
-        
+
     systemd.services.wsvpn = {
         description = "wsvpn";
         after = [ "certify.service" ];
@@ -61,7 +61,10 @@
     systemd.services."wsvpn-netns" = {
         description = "net namespace for wsvpn";
         wantedBy = [ "multi-user.target" ];
-        path = with pkgs; [ iproute2 coreutils ];
+        path = with pkgs; [
+            iproute2
+            coreutils
+        ];
         serviceConfig = {
             Type = "oneshot";
             RemainAfterExit = true;

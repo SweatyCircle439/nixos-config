@@ -5,11 +5,18 @@
         (builtins.readFile ../../cache.pem)
     ];
 
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
+    nix.settings.experimental-features = [
+        "nix-command"
+        "flakes"
+    ];
 
     systemd.services.deploy = {
         description = "fetch and deploy configuration";
-        path = with pkgs; [ nix awscli2 coreutils ];
+        path = with pkgs; [
+            nix
+            awscli2
+            coreutils
+        ];
         environment = {
             AWS_SHARED_CREDENTIALS_FILE = config.sops.secrets.deployment_aws_credentials.path;
             AWS_DEFAULT_REGION = "garage";
@@ -39,25 +46,34 @@
         enable = true;
         ip = "0.0.0.0";
         port = 4587;
-        hooks.deploy ={
+        hooks.deploy = {
             execute-command = "${pkgs.systemd}/bin/systemctl";
             pass-arguments-to-command = [
-                { source = "string"; name = "start"; }
-                { source = "string"; name = "--no-block"; }
-                { source = "string"; name = "deploy"; }
+                {
+                    source = "string";
+                    name = "start";
+                }
+                {
+                    source = "string";
+                    name = "--no-block";
+                }
+                {
+                    source = "string";
+                    name = "deploy";
+                }
             ];
             response-message = "triggered deploy.service";
         };
     };
 
     security.polkit.extraConfig = ''
-         polkit.addRule(function(action, subject) {
-             if (action.id == "org.freedesktop.systemd1.manage-units" &&
-                 action.lookup("unit") == "deploy.service" &&
-                 subject.user == "webhook"
-             ) {
-                return polkit.Result.YES;
-             }
-         });
+        polkit.addRule(function(action, subject) {
+            if (action.id == "org.freedesktop.systemd1.manage-units" &&
+                action.lookup("unit") == "deploy.service" &&
+                subject.user == "webhook"
+            ) {
+               return polkit.Result.YES;
+            }
+        });
     '';
 }

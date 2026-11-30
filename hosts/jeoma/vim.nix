@@ -5,9 +5,15 @@
         languageserver.nix = {
             command = "nil";
             filetypes = [ "nix" ];
-            rootPatterns = [ "flake.nix" ".git" ];
+            rootPatterns = [
+                "flake.nix"
+                ".git"
+            ];
             settings.nil = {
-                formatting.command = [ "nixfmt" "--indent=4" ];
+                formatting.command = [
+                    "nixfmt"
+                    "--indent=4"
+                ];
                 nix.flake.autoArchive = true;
             };
         };
@@ -15,7 +21,7 @@
         "diagnostic.virtualTextCurrentLineOnly" = false;
         "diagnostic.virtualTextPrefix" = "E>";
     };
-       
+
     programs.vim = {
         enable = true;
         defaultEditor = true;
@@ -86,7 +92,7 @@
 
             let g:vim_svelte_plugin_use_typescript = 1
             let g:vim_svelte_plugin_load_full_syntax = 1
-            
+
             set synmaxcol=0
             set wildmenu
             set hlsearch
@@ -95,7 +101,7 @@
             set title
             set termguicolors
             set noshowmode
-            
+
             let g:markdown_fenced_languages = ['bash=sh', 'css', 'html', 'js=javascript', 'ts=typescript', 'python']
             packadd! editorconfig
             let g:javascript_plugin_jsdoc = 1
@@ -107,7 +113,7 @@
                     call CocActionAsync('doHover')
                 endif
             endfunction
-            
+
             noremap <silent> K :call <SID>show_documentation()<CR>
             nmap <silent> gd <Plug>(coc-definition)
             nmap <silent> gy <Plug>(coc-type-definition)
@@ -123,7 +129,7 @@
             nnoremap <leader>b :Buffers<cr>
             nmap <silent> <leader>f <Plug>(coc-format)
             xmap <silent> <leader>f <Plug>(coc-format-selected)
-            
+
             let g:copilot_no_tab_map = v:true
 
             command! -nargs=+ GPR call GPR(<f-args>)

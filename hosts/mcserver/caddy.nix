@@ -1,7 +1,10 @@
-{ config, pkgs, lib, ... }:
+{
+    config,
+    ...
+}:
 
 let
-    mkTLS = mode : ''
+    mkTLS = mode: ''
         tls /var/lib/acme/439te.ch/fullchain.pem /var/lib/acme/439te.ch/key.pem {
             client_auth {
                 mode ${mode}
@@ -11,13 +14,14 @@ let
             }
         }
     '';
-    caddyGlobal = /* mkTLS "verify_if_given" + */''
-        tls /var/lib/acme/439te.ch/fullchain.pem /var/lib/acme/439te.ch/key.pem 
-        @libhttp header User-Agent libhttpclient/*
-        handle @libhttp {
-            reverse_proxy 127.0.0.1:19132
-        }
-    '';
+    caddyGlobal = # mkTLS "verify_if_given" +
+        ''
+            tls /var/lib/acme/439te.ch/fullchain.pem /var/lib/acme/439te.ch/key.pem 
+            @libhttp header User-Agent libhttpclient/*
+            handle @libhttp {
+                reverse_proxy 127.0.0.1:19132
+            }
+        '';
     caddySecure = mkTLS "require_and_verify" + ''
         @direct not expression `{http.request.tls.client.subject} == "CN=proxy"`
         @proxy_unverified expression `{http.request.tls.client.subject} == "CN=proxy" && {http.request.header.X-Client-Verified} != "true"`
@@ -49,12 +53,12 @@ in
 
     services.caddy = {
         enable = true;
-#        package = pkgs.caddy.withPlugins {
-#            plugins = [
-#                "github.com/mholt/caddy-l4"
-#            ];
-#            sha256 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
-#        };
+        #        package = pkgs.caddy.withPlugins {
+        #            plugins = [
+        #                "github.com/mholt/caddy-l4"
+        #            ];
+        #            sha256 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
+        #        };
         virtualHosts = {
             "*.cdn.439te.ch".extraConfig = caddyGlobal + ''
                 reverse_proxy http://127.0.0.1:9001
@@ -108,37 +112,40 @@ in
                 type = "badgerv2";
                 dataSource = "/var/lib/step-ca/db";
             };
-            authority.provisioners = [{
-                type = "JWK";
-                name = "mTLS";
-                encryptedKey = "eyJhbGciOiJQQkVTMi1IUzI1NitBMTI4S1ciLCJjdHkiOiJqd2sranNvbiIsImVuYyI6IkEyNTZHQ00iLCJwMmMiOjYwMDAwMCwicDJzIjoiUlVLdnlPUm9TeEZ5cFJaRjBmcEJZdyJ9.vWD1mr6klFMePJb85hblY-_0rmzM0NgaiQnv-rxbR4ZD7YwPbp6Zww.PIyK0h3v5aB5pida.WB_T5rdkAV596JyBRZ3wA5uXaCsJ3E9lW2E9BPlw9iH9BHu9nLT8EdQY-_9YaAFLNcCtLWe-M0ozSnGrDEeRnVEsy8bBv1V4hXqE-bZ3z8xpThoan27qGArOME9N_u0hylvkHeuDwUCJLrZsqJ14xegrGXpTFqzKkBffhF1mJ-L-zMntdH16rze2mIETK7vcLPbaEQg7OupqFfaKSawFaXUXoVi89iz1-uGkU0P_1y3FIC0c4IlY_GDOzl_duzg6M2XODrk2i1j_Wo6CYR0LLI3GTcbYkfWU-3XmEhTczWPqnCUK5m4ABC0Oi-95ScYyzC1vm8NJ_6kuKonB1Nc.jPctdSWPukKZFv5FLs-2tQ";
-                key = {
-                    use = "sig";
-                    kty = "EC";
-                    kid = "fIdVduRH84drP55OnRkZLwhRcgLFHF_GUVqLjupFjOw";
-                    crv = "P-256";
-                    alg = "ES256";
-                    x = "GWUk1kuY2PfdST5K7IrF43VWphHTveDj-nI1PAWzyo4";
-                    y = "FQKKCorxwrgp4QKntlZOGd5noy07p4cacNWv3czkjHA";
-                };
-            } {
-                type = "JWK";
-                name = "longLived";
-                encryptedKey = "eyJhbGciOiJQQkVTMi1IUzI1NitBMTI4S1ciLCJjdHkiOiJqd2sranNvbiIsImVuYyI6IkEyNTZHQ00iLCJwMmMiOjYwMDAwMCwicDJzIjoiUlVLdnlPUm9TeEZ5cFJaRjBmcEJZdyJ9.vWD1mr6klFMePJb85hblY-_0rmzM0NgaiQnv-rxbR4ZD7YwPbp6Zww.PIyK0h3v5aB5pida.WB_T5rdkAV596JyBRZ3wA5uXaCsJ3E9lW2E9BPlw9iH9BHu9nLT8EdQY-_9YaAFLNcCtLWe-M0ozSnGrDEeRnVEsy8bBv1V4hXqE-bZ3z8xpThoan27qGArOME9N_u0hylvkHeuDwUCJLrZsqJ14xegrGXpTFqzKkBffhF1mJ-L-zMntdH16rze2mIETK7vcLPbaEQg7OupqFfaKSawFaXUXoVi89iz1-uGkU0P_1y3FIC0c4IlY_GDOzl_duzg6M2XODrk2i1j_Wo6CYR0LLI3GTcbYkfWU-3XmEhTczWPqnCUK5m4ABC0Oi-95ScYyzC1vm8NJ_6kuKonB1Nc.jPctdSWPukKZFv5FLs-2tQ";
-                key = {
-                    use = "sig";
-                    kty = "EC";
-                    kid = "fIdVduRH84drP55OnRkZLwhRcgLFHF_GUVqLjupFjOw";
-                    crv = "P-256";
-                    alg = "ES256";
-                    x = "GWUk1kuY2PfdST5K7IrF43VWphHTveDj-nI1PAWzyo4";
-                    y = "FQKKCorxwrgp4QKntlZOGd5noy07p4cacNWv3czkjHA";
-                };
-                claims = {
-                    defaultTLSCertDuration = "26280h";
-                    maxTLSCertDuration = "26280h";
-                };
-            }];
+            authority.provisioners = [
+                {
+                    type = "JWK";
+                    name = "mTLS";
+                    encryptedKey = "eyJhbGciOiJQQkVTMi1IUzI1NitBMTI4S1ciLCJjdHkiOiJqd2sranNvbiIsImVuYyI6IkEyNTZHQ00iLCJwMmMiOjYwMDAwMCwicDJzIjoiUlVLdnlPUm9TeEZ5cFJaRjBmcEJZdyJ9.vWD1mr6klFMePJb85hblY-_0rmzM0NgaiQnv-rxbR4ZD7YwPbp6Zww.PIyK0h3v5aB5pida.WB_T5rdkAV596JyBRZ3wA5uXaCsJ3E9lW2E9BPlw9iH9BHu9nLT8EdQY-_9YaAFLNcCtLWe-M0ozSnGrDEeRnVEsy8bBv1V4hXqE-bZ3z8xpThoan27qGArOME9N_u0hylvkHeuDwUCJLrZsqJ14xegrGXpTFqzKkBffhF1mJ-L-zMntdH16rze2mIETK7vcLPbaEQg7OupqFfaKSawFaXUXoVi89iz1-uGkU0P_1y3FIC0c4IlY_GDOzl_duzg6M2XODrk2i1j_Wo6CYR0LLI3GTcbYkfWU-3XmEhTczWPqnCUK5m4ABC0Oi-95ScYyzC1vm8NJ_6kuKonB1Nc.jPctdSWPukKZFv5FLs-2tQ";
+                    key = {
+                        use = "sig";
+                        kty = "EC";
+                        kid = "fIdVduRH84drP55OnRkZLwhRcgLFHF_GUVqLjupFjOw";
+                        crv = "P-256";
+                        alg = "ES256";
+                        x = "GWUk1kuY2PfdST5K7IrF43VWphHTveDj-nI1PAWzyo4";
+                        y = "FQKKCorxwrgp4QKntlZOGd5noy07p4cacNWv3czkjHA";
+                    };
+                }
+                {
+                    type = "JWK";
+                    name = "longLived";
+                    encryptedKey = "eyJhbGciOiJQQkVTMi1IUzI1NitBMTI4S1ciLCJjdHkiOiJqd2sranNvbiIsImVuYyI6IkEyNTZHQ00iLCJwMmMiOjYwMDAwMCwicDJzIjoiUlVLdnlPUm9TeEZ5cFJaRjBmcEJZdyJ9.vWD1mr6klFMePJb85hblY-_0rmzM0NgaiQnv-rxbR4ZD7YwPbp6Zww.PIyK0h3v5aB5pida.WB_T5rdkAV596JyBRZ3wA5uXaCsJ3E9lW2E9BPlw9iH9BHu9nLT8EdQY-_9YaAFLNcCtLWe-M0ozSnGrDEeRnVEsy8bBv1V4hXqE-bZ3z8xpThoan27qGArOME9N_u0hylvkHeuDwUCJLrZsqJ14xegrGXpTFqzKkBffhF1mJ-L-zMntdH16rze2mIETK7vcLPbaEQg7OupqFfaKSawFaXUXoVi89iz1-uGkU0P_1y3FIC0c4IlY_GDOzl_duzg6M2XODrk2i1j_Wo6CYR0LLI3GTcbYkfWU-3XmEhTczWPqnCUK5m4ABC0Oi-95ScYyzC1vm8NJ_6kuKonB1Nc.jPctdSWPukKZFv5FLs-2tQ";
+                    key = {
+                        use = "sig";
+                        kty = "EC";
+                        kid = "fIdVduRH84drP55OnRkZLwhRcgLFHF_GUVqLjupFjOw";
+                        crv = "P-256";
+                        alg = "ES256";
+                        x = "GWUk1kuY2PfdST5K7IrF43VWphHTveDj-nI1PAWzyo4";
+                        y = "FQKKCorxwrgp4QKntlZOGd5noy07p4cacNWv3czkjHA";
+                    };
+                    claims = {
+                        defaultTLSCertDuration = "26280h";
+                        maxTLSCertDuration = "26280h";
+                    };
+                }
+            ];
             claims = {
                 defaultTLSCertDuration = "24h";
                 maxTLSCertDuration = "72h";

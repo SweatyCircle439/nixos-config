@@ -9,7 +9,11 @@
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
         serviceConfig.Type = "oneshot";
-        path = with pkgs; [ step-cli jq curl ];
+        path = with pkgs; [
+            step-cli
+            jq
+            curl
+        ];
         script = ''
             TOKEN=$(step ca token sweatycircle439 --provisioner mTLS --key ${./jwk.key} --ca-url https://ca.439te.ch --root ${./isrgrootx1.pem} --password-file ${config.sops.secrets.ca_jwk_pass.path})
             step certificate create /tmp/cert.csr --no-password --insecure --kty EC --curve P-256 --csr sweatycircle439 /tmp/cert.key

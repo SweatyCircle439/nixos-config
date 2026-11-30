@@ -1,4 +1,7 @@
-{ config, lib, pkgs, ... }:
+{
+    pkgs,
+    ...
+}:
 
 {
     systemd.services."getty@tty2".enable = false;
@@ -15,7 +18,11 @@
         enable = true;
         serviceConfig.Type = "simple";
         description = "Vim on tty2";
-        after = [ "systemd-user-sessions.service" "plymouth-quit-wait.service" "getty-pre.target" ];
+        after = [
+            "systemd-user-sessions.service"
+            "plymouth-quit-wait.service"
+            "getty-pre.target"
+        ];
         before = [ "getty.target" ];
         wantedBy = [ "multi-user.target" ];
 

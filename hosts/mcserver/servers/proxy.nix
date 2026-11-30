@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+    config,
+    pkgs,
+    lib,
+    ...
+}:
 
 let
     velocityConfig = {
@@ -76,7 +81,7 @@ let
             "show-plugins" = false;
         };
     };
-    velocityToml = (pkgs.formats.toml {}).generate "velocity.toml" velocityConfig;
+    velocityToml = (pkgs.formats.toml { }).generate "velocity.toml" velocityConfig;
 
     luckPermsConfig = {
         server = "proxy";
@@ -91,12 +96,16 @@ let
             password = config.sops.placeholder.mariadb_luckperms;
         };
     };
-    luckPermsYaml = (pkgs.formats.yaml {}).generate "config.yml" luckPermsConfig;
+    luckPermsYaml = (pkgs.formats.yaml { }).generate "config.yml" luckPermsConfig;
 
     geyserConfig = {
         transport = "nethernet";
         signaling = {
-            advertise-addresses = [ "204.2.64.25:19132" "2a05:2d01:0:4042:5054:ff:fe1c:f106" "bedrock.mc.439te.ch:19132" ];
+            advertise-addresses = [
+                "204.2.64.25:19132"
+                "2a05:2d01:0:4042:5054:ff:fe1c:f106"
+                "bedrock.mc.439te.ch:19132"
+            ];
             stun-discovery = false;
         };
         java = {
@@ -106,7 +115,7 @@ let
             server-name = "439TECH MC";
         };
     };
-    geyserYaml = (pkgs.formats.yaml {}).generate "config.yml" geyserConfig;
+    geyserYaml = (pkgs.formats.yaml { }).generate "config.yml" geyserConfig;
 in
 {
     sops.templates."luckperms-proxy.yml" = {
@@ -126,17 +135,17 @@ in
             url = "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/velocity";
             sha256 = "MrXa5b8Q8f2fbYQSta47asM73/WKKOFjBAa9w1zXU3U=";
         };
-        symlinks."plugins/floodgate.jar"= pkgs.fetchurl {
+        symlinks."plugins/floodgate.jar" = pkgs.fetchurl {
             url = "https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/velocity";
             sha256 = "07806yzi47pmy7x0syyh4sws7hkvzr5nsqpwan9g0zz35l13b634";
         };
-        symlinks."plugins/luckperms.jar"= pkgs.fetchurl {
+        symlinks."plugins/luckperms.jar" = pkgs.fetchurl {
             url = "https://cdn.modrinth.com/data/Vebnzrzj/versions/tamnmXad/LuckPerms-Velocity-5.5.71.jar";
             sha256 = "12m19xan4aj23352cdfky75g2inrbx295p06syj8gz999vpr5b53";
         };
 
         symlinks."plugins/luckperms/config.yml" = config.sops.templates."luckperms-proxy.yml".path;
-#        symlinks."plugins/Geyser-Velocity/config.yml" = geyserYaml;
+        #        symlinks."plugins/Geyser-Velocity/config.yml" = geyserYaml;
     };
 
     systemd.services.minecraft-server-velocity.environment.LD_LIBRARY_PATH = lib.makeLibraryPath [
@@ -150,7 +159,7 @@ in
         "AF_NETLINK"
     ];
 
-#    systemd.services.minecraft-server-velocity.serviceConfig.ExecStartPre = lib.mkAfter [
-#        "+${pkgs.coreutils}/bin/install -D -m 0644 ${geyserYaml} /srv/minecraft/velocity/plugins/Geyser-Velocity/config.yml"
-#    ];
+    #    systemd.services.minecraft-server-velocity.serviceConfig.ExecStartPre = lib.mkAfter [
+    #        "+${pkgs.coreutils}/bin/install -D -m 0644 ${geyserYaml} /srv/minecraft/velocity/plugins/Geyser-Velocity/config.yml"
+    #    ];
 }

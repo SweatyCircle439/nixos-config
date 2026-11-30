@@ -3,13 +3,14 @@
 let
     ratholeConf = {
         client.services.mcbedrock_udp.token = config.sops.placeholder.rattenhol_secret;
-#        client.services.mcjava.token = config.sops.placeholder.rattenhol_secret;
+        #        client.services.mcjava.token = config.sops.placeholder.rattenhol_secret;
         client.services.mcbedrock_tcp.token = config.sops.placeholder.rattenhol_secret;
-#        client.services.http_insecure.token = config.sops.placeholder.rattenhol_secret;
-        client.services.http_secure.token   = config.sops.placeholder.rattenhol_secret;
+        #        client.services.http_insecure.token = config.sops.placeholder.rattenhol_secret;
+        client.services.http_secure.token = config.sops.placeholder.rattenhol_secret;
     };
-    ratholeTOML = (pkgs.formats.toml {}).generate "ratholeSecrets.toml" ratholeConf;
-in {
+    ratholeTOML = (pkgs.formats.toml { }).generate "ratholeSecrets.toml" ratholeConf;
+in
+{
     sops.templates."ratholeSecrets.toml" = {
         content = builtins.readFile ratholeTOML;
     };
@@ -44,18 +45,18 @@ in {
                     local_addr = "127.0.0.1:19132";
                     type = "udp";
                 };
-#                services.mcjava = {
-#                    local_addr = "127.0.0.1:25565";
-#                    type = "tcp";
-#                };
+                #                services.mcjava = {
+                #                    local_addr = "127.0.0.1:25565";
+                #                    type = "tcp";
+                #                };
                 services.mcbedrock_tcp = {
                     local_addr = "127.0.0.1:443";
                     type = "tcp";
                 };
-#                services.http_insecure = {
-#                    local_addr = "127.0.0.1:80";
-#                    type = "tcp";
-#                };
+                #                services.http_insecure = {
+                #                    local_addr = "127.0.0.1:80";
+                #                    type = "tcp";
+                #                };
                 services.http_secure = {
                     local_addr = "127.0.0.1:443";
                     type = "tcp";
@@ -64,12 +65,12 @@ in {
         };
         credentialsFile = config.sops.templates."ratholeSecrets.toml".path;
     };
-    
+
     systemd.services.forward-ssh = {
         description = "Forward port 25565 over SSH via vps2";
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
-        wantedBy = [ "multi-user.target"  ];
+        wantedBy = [ "multi-user.target" ];
 
         serviceConfig = {
             Type = "simple";

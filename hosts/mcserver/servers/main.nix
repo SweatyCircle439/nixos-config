@@ -1,9 +1,7 @@
-{ config, pkgs, lib, ... }:
-
 {
     imports = [
         ./proxy.nix
-        ./djomc.nix  
+        ./djomc.nix
     ];
 
     services.minecraft-servers = {

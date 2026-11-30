@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+    config,
+    pkgs,
+    lib,
+    ...
+}:
 
 {
     sops.templates."mysql-init.sql" = {
@@ -36,7 +41,7 @@
         ];
     };
 
-    users.groups.garage = {};
+    users.groups.garage = { };
 
     users.users.garage = {
         isSystemUser = true;

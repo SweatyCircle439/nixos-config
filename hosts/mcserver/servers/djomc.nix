@@ -1,4 +1,8 @@
-{ config, pkgs, lib, ... }:
+{
+    config,
+    pkgs,
+    ...
+}:
 
 let
     serverProperties = {
@@ -13,7 +17,9 @@ let
         "server-port" = "25566";
         "white-list" = "false";
     };
-    serverPropertiesFile = (pkgs.formats.javaProperties {}).generate "server.properties" serverProperties;
+    serverPropertiesFile =
+        (pkgs.formats.javaProperties { }).generate "server.properties"
+            serverProperties;
 
     paperConfig = {
         _version = 31;
@@ -22,7 +28,7 @@ let
             obfuscation = {
                 items = {
                     all-models = {
-                        also-obfuscate = [];
+                        also-obfuscate = [ ];
                         dont-obfuscate = [
                             "minecraft:lodestone_tracker"
                         ];
@@ -31,7 +37,7 @@ let
                     enable-item-obfuscation = false;
                     model-overrides = {
                         "minecraft:elytra" = {
-                            also-obfuscate = [];
+                            also-obfuscate = [ ];
                             dont-obfuscate = [
                                 "minecraft:damage"
                             ];
@@ -189,7 +195,7 @@ let
             allow-piston-duplication = false;
             allow-unsafe-end-portal-teleportation = false;
             oversized-item-component-sanitizer = {
-                dont-sanitize = [];
+                dont-sanitize = [ ];
             };
             perform-username-validation = true;
             skip-tripwire-hook-placement-validation = false;
@@ -206,7 +212,7 @@ let
             early-warning-every = 5000;
         };
     };
-    paperGlobalYaml = (pkgs.formats.yaml {}).generate "paper-global.yml" paperConfig;
+    paperGlobalYaml = (pkgs.formats.yaml { }).generate "paper-global.yml" paperConfig;
 
     luckPermsConfig = {
         server = "djomc";
@@ -221,7 +227,7 @@ let
             password = config.sops.placeholder.mariadb_luckperms;
         };
     };
-    luckPermsYaml = (pkgs.formats.yaml {}).generate "config.yml" luckPermsConfig;
+    luckPermsYaml = (pkgs.formats.yaml { }).generate "config.yml" luckPermsConfig;
 
     customOreGenConf = {
         enable-stone-generator = true;
@@ -248,7 +254,7 @@ let
             "world_nether"
         ];
     };
-    customOreGenYaml = (pkgs.formats.yaml {}).generate "config.yml" customOreGenConf;
+    customOreGenYaml = (pkgs.formats.yaml { }).generate "config.yml" customOreGenConf;
 
     essentialsConf = {
         "teleport-cooldown" = 30;
@@ -264,7 +270,7 @@ let
             format = "&2{PREFIX}{USERNAME}{SUFFIX}&r&2@{townyadvanced_town_tag_override_unformatted}:/{WORLDNAME}$ &f{MESSAGE}";
         };
     };
-    essentialsYaml = (pkgs.formats.yaml {}).generate "config.yml" essentialsConf;
+    essentialsYaml = (pkgs.formats.yaml { }).generate "config.yml" essentialsConf;
 in
 {
     sops.templates."paper-global.yml" = {
@@ -282,7 +288,7 @@ in
 
     services.minecraft-servers.servers.djomc = {
         enable = true;
-        package = pkgs.paperServers.paper-26_3;# .override { jre_headless = pkgs.openjdk25_headless; };
+        package = pkgs.paperServers.paper-26_3; # .override { jre_headless = pkgs.openjdk25_headless; };
 
         symlinks = {
             "server.properties" = serverPropertiesFile;

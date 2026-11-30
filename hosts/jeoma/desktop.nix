@@ -1,6 +1,6 @@
 { lib, pkgs, ... }:
 
-let 
+let
     mod = "SUPER";
 
     mkBind = key: action: {
@@ -19,9 +19,11 @@ let
             }
         ];
     };
-    mkConfig = configuration: [ {
-        _args = [ configuration ];
-    } ]; 
+    mkConfig = configuration: [
+        {
+            _args = [ configuration ];
+        }
+    ];
 
     dspExec = cmd: "hl.dsp.exec_cmd(\"${cmd}\")";
     dspFocusWorkspace = ws: "hl.dsp.focus({ workspace = ${toString ws} })";
@@ -29,7 +31,8 @@ let
     dspMoveToWorkspace = ws: "hl.dsp.window.move({ workspace = ${toString ws} })";
     dspSetMaster = "hl.dsp.layout(\"swapwithmaster\")";
     dspClose = "hl.dsp.window.close()";
-in {
+in
+{
     home.pointerCursor = {
         gtk.enable = true;
         package = pkgs.bibata-cursors;
@@ -59,7 +62,10 @@ in {
         enable = true;
         extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
         config.hyprland = {
-            default = [ "hyprland" "gtk" ];
+            default = [
+                "hyprland"
+                "gtk"
+            ];
         };
     };
     wayland.windowManager.hyprland.enable = true;
@@ -87,29 +93,34 @@ in {
             };
         };
         monitor = [
-            (mkMonitor "eDP-1" 0 0 1)      
+            (mkMonitor "eDP-1" 0 0 1)
         ];
         bind = [
-            (mkBind [mod "F"] (dspExec "vieb"))
-            (mkBind [mod "Q"] (dspExec "ghostty"))
-            (mkBind [mod "H"] (dspFocusDirection "left"))
-            (mkBind [mod "J"] (dspFocusDirection "down"))
-            (mkBind [mod "K"] (dspFocusDirection "up"))
-            (mkBind [mod "L"] (dspFocusDirection "right"))
-            (mkBind [mod "I"] (dspSetMaster))
-            (mkBind [mod "D"] (dspClose))
-            (mkBind [mod "RETURN"] (dspExec "hyprlock"))
+            (mkBind [ mod "F" ] (dspExec "vieb"))
+            (mkBind [ mod "Q" ] (dspExec "ghostty"))
+            (mkBind [ mod "H" ] (dspFocusDirection "left"))
+            (mkBind [ mod "J" ] (dspFocusDirection "down"))
+            (mkBind [ mod "K" ] (dspFocusDirection "up"))
+            (mkBind [ mod "L" ] (dspFocusDirection "right"))
+            (mkBind [ mod "I" ] (dspSetMaster))
+            (mkBind [ mod "D" ] (dspClose))
+            (mkBind [ mod "RETURN" ] (dspExec "hyprlock"))
         ]
         ++ (
             # workspaces
             # binds $mod + [shift +] {1..9} to [move to] workspace {1..9}
-            builtins.concatLists (builtins.genList (i:
-                let ws = i + 1;
-                in [
-                    (mkBind [mod "code:1${toString i}"] (dspFocusWorkspace ws))
-                    (mkBind [mod "SHIFT" "code:1${toString i}"] (dspMoveToWorkspace ws))
-                ]
-            ) 9)
+            builtins.concatLists (
+                builtins.genList (
+                    i:
+                    let
+                        ws = i + 1;
+                    in
+                    [
+                        (mkBind [ mod "code:1${toString i}" ] (dspFocusWorkspace ws))
+                        (mkBind [ mod "SHIFT" "code:1${toString i}" ] (dspMoveToWorkspace ws))
+                    ]
+                ) 9
+            )
         );
     };
     programs.hyprlock.enable = true;
