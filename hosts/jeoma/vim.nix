@@ -2,24 +2,24 @@
 
 {
     home.file.".vim/coc-settings.json".text = builtins.toJSON {
-        languageserver.nil = {
-            command = "nil";
-            filetypes = [ "nix" ];
-            rootPatterns = [
-                "flake.nix"
-                ".git"
-            ];
-            settings.nil = {
-                formatting.command = [
-                    "nixfmt"
-                    "--indent=4"
-                ];
-                nix.flake.autoArchive = true;
-            };
-        };
+        # languageserver.nil = {
+        #     command = "nil";
+        #     filetypes = [ "nix" ];
+        #     rootPatterns = [
+        #         "flake.nix"
+        #         ".git"
+        #     ];
+        #     settings.nil = {
+        #         formatting.command = [
+        #             "nixfmt"
+        #             "--indent=4"
+        #         ];
+        #         nix.flake.autoArchive = true;
+        #     };
+        # };
         languageserver.nixd = {
             command = "nixd";
-            fileTypes = [ "nix" ];
+            filetypes = [ "nix" ];
             rootPatterns = [
                 "flake.nix"
                 ".git"
@@ -29,6 +29,13 @@
                     "nixfmt"
                     "--indent=4"
                 ];
+                nixpkgs.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").inputs.nixpkgs { }";
+                options = {
+                    nixos.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.jeoma.options";
+                    # jeoma_home.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").homeConfigurations.jeoma.options";
+
+                    # mcserver.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.mcserver.options";
+                };
             };
         };
         "diagnostic.virtualText" = true;
