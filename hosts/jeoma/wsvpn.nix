@@ -28,8 +28,8 @@
                 client = {
                     server = "wss://wsvpn.439te.ch:443";
                     tls = {
-                        certificate = "/tmp/cert.pem";
-                        key = "/tmp/cert.key";
+                        certificate = "/var/lib/certify/cert.pem";
+                        key = "/var/lib/certify/cert.key";
                     };
                 };
             };
@@ -44,6 +44,7 @@
         after = [ "certify.service" ];
         wants = [ "network-online.target" ];
         wantedBy = [ "multi-user.target" ];
+        onSuccess = ["wsvpn-netns.service" ];
         path = with pkgs; [ iproute2 ];
         script = ''
             /etc/wsvpn/wsvpn --mode=client --config=/etc/wsvpn/config.yml
@@ -60,7 +61,6 @@
     # services.nscd.enable = false;
     systemd.services."wsvpn-netns" = {
         description = "net namespace for wsvpn";
-        wantedBy = [ "multi-user.target" ];
         path = with pkgs; [
             iproute2
             coreutils
@@ -69,10 +69,9 @@
             Type = "oneshot";
             RemainAfterExit = true;
         };
-        wants = [ "wsvpn.service" ];
-        after = [ "wsvpn.service" ];
         script = ''
             sleep 3
+            ip netns del homerun || true
             ip netns add homerun
             ip link set tun0 netns homerun
             ip -n homerun addr add 192.168.3.2 peer 192.168.3.1 dev tun0
