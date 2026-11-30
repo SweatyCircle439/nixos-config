@@ -73,11 +73,12 @@ in
             "wsvpn.439te.ch".extraConfig = caddySecure + ''
                 reverse_proxy http://127.0.0.1:4321
             '';
-
             "dc0n1.439te.ch".extraConfig = caddySecure + ''
-                reverse_proxy http://127.0.0.1:4587
+                handle_path /api/* {
+                    reverse_proxy http://127.0.0.1:4587
+                }
+                reverse_proxy http://127.0.0.1:3903
             '';
-
             "ca.439te.ch".extraConfig = caddyGlobal + ''
                 reverse_proxy https://127.0.0.1:9048 {
                     transport http {
@@ -86,7 +87,6 @@ in
                     }
                 }
             '';
-
             ":443".extraConfig = caddyGlobal + ''
                 respond "Not Found" 404
             '';

@@ -11,6 +11,9 @@
                 nix.flake.autoArchive = true;
             };
         };
+        "diagnostic.virtualText" = true;
+        "diagnostic.virtualTextCurrentLineOnly" = false;
+        "diagnostic.virtualTextPrefix" = "E>";
     };
        
     programs.vim = {
@@ -41,7 +44,7 @@
             fzf-vim
         ];
         extraConfig = ''
-            let g:coc_global_extensions = ['coc-json', 'coc-css', 'coc-html', 'coc-tsserver', 'coc-svelte', 'coc-tailwindcss', 'coc-git', 'coc-eslint']
+            let g:coc_global_extensions = ['coc-json', 'coc-css', 'coc-html', 'coc-tsserver', 'coc-svelte', 'coc-tailwindcss', 'coc-git', 'coc-eslint', 'coc-lua']
             let g:mapleader = " "
             syntax on
             set tabstop=4
@@ -73,6 +76,13 @@
                 \   'marker':  ['fg', 'Keyword'],
                 \   'spinner': ['fg', 'Label'],
                 \   'header':  ['fg', 'Comment'] }
+            augroup CocDiagnosticHighlights
+                autocmd!
+                autocmd ColorScheme,User CocNvimInit highlight CocErrorHighlight gui=underline guisp=#ff0000
+                autocmd ColorScheme,User CocNvimInit highlight CocWarningHighlight gui=underline guisp=#eeaa00
+                autocmd ColorScheme,User CocNvimInit highlight CocInfoHighlight gui=underline guisp=#0000ff
+                autocmd ColorScheme,User CocNvimInit highlight CocHintHighlight gui=underline guisp=#ffff00
+            augroup END
 
             let g:vim_svelte_plugin_use_typescript = 1
             let g:vim_svelte_plugin_load_full_syntax = 1

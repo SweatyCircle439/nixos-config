@@ -47,7 +47,17 @@
 
     services.garage = {
         enable = true;
-        package = pkgs.garage_2;
+        package = pkgs.garage_2.overrideAttrs (old: rec {
+            version = "2.6.0";
+            src = old.src.override {
+                tag = "v${version}";
+                hash = "sha256-Tabc1LHCY5vAmRba5YsOPh+bKhU+Xn8Fc3LUdVgIuFE=";
+            };
+            cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+                inherit src;
+                hash = "sha256-CHOpkA4JZX9ZxLScKW3XsGVp4zFBXHFXmUFcY07tRJg=";
+            };
+        });
 
         settings = {
             metadata_dir = "/var/lib/garage/meta";

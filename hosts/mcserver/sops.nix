@@ -36,6 +36,7 @@
             ca_intermediate_key = {};
             ca_intermediate_pass = {};
             deployment_aws_credentials = {};
+            ignis_credentials = {};
         };
     };
 }
