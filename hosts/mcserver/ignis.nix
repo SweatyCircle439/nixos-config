@@ -1,4 +1,4 @@
-{ pkgs, config }:
+{ pkgs, config, ... }:
 {
     virtualisation.podman.enable = true;
     virtualisation.oci-containers.backend = "podman";
