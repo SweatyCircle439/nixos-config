@@ -73,7 +73,9 @@ in
             "djomc.439te.ch".extraConfig = caddyGlobal + ''
                 reverse_proxy http://127.0.0.1:8100
             '';
-
+            "obsidian.439te.ch".extraConfig = caddySecure + ''
+                reverse_proxy http://127.0.0.1:3462
+            '';
             "wsvpn.439te.ch".extraConfig = caddySecure + ''
                 reverse_proxy http://127.0.0.1:4321
             '';

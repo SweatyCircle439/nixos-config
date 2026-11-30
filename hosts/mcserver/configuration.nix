@@ -18,6 +18,7 @@
         ./caddy.nix
         ./wsvpn.nix
         ./deploy.nix
+        ./ignis.nix
     ];
 
     # Use the systemd-boot EFI boot loader.
