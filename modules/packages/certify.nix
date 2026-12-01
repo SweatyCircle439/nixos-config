@@ -56,7 +56,7 @@
             options.services.certify = {
                 enable = lib.mkEnableOption "enable certify service";
                 user = lib.mkOption {
-                    type = lib.Types.str;
+                    type = lib.types.str;
                 };
             };
 

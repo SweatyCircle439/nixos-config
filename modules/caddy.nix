@@ -37,7 +37,7 @@
         {
             options.reverse_proxy = {
                 extra = lib.mkOption {
-                    type = lib.Types.str;
+                    type = lib.types.str;
                     default = "";
                 };
             };
