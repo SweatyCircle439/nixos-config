@@ -61,7 +61,7 @@
             };
 
             config = lib.mkIf cfg.enable {
-                environment.etc."netns/vpn_zone/resolv.conf".text = lib.mkIf (cfg.mode == "client") ''
+                environment.etc."netns/vpn_zone/resolv.conf".text = ''
                     nameserver 1.1.1.1
                 '';
 
