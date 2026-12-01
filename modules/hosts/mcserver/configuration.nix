@@ -47,7 +47,7 @@
 
     flake.nixosModules.host-dc0n1 = { pkgs, ... }: {
         services.wsvpn = {
-            enabled = true;
+            enable = true;
             mode = "server";
         };
 

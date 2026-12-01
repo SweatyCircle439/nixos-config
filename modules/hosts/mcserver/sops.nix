@@ -1,7 +1,7 @@
 {
     flake.nixosModules.sops-dc0n1 = {
         sops = {
-            defaultSopsFile = ../secrets.yaml;
+            defaultSopsFile = ../../../secrets.yaml;
             age.keyFile = "/var/lib/sops-nix/key.txt";
 
             secrets = {
