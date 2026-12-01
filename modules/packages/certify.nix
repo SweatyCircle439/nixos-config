@@ -75,6 +75,7 @@
                         self.packages.${pkgs.stdenv.hostPlatform.system}.certify
                     ];
                     script = ''
+                        rm ./*
                         certify ${cfg.user} ${config.sops.secrets.ca_jwk_pass.path}
                     '';
                 };

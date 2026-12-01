@@ -45,5 +45,7 @@
 
         services.logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
         programs.nix-ld.enable = true;
+
+        powerManagement.cpuFreqGovernor = "performance";
     };
 }
