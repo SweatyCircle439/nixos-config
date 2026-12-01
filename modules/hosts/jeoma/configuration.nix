@@ -25,7 +25,7 @@
         ];
     };
 
-    flake.nixosModules.host-jeoma = { pkgs, vieb-nix, ... }: {
+    flake.nixosModules.host-jeoma = { pkgs, ... }: {
         #  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
         networking.hostName = "jeoma"; # Define your hostname.
@@ -151,7 +151,7 @@
                     jetbrains.idea
                     jetbrains.datagrip
                     chromium
-                    (vieb-nix.packagesFunc pkgs).vieb
+                    (inputs.vieb-nix.packagesFunc pkgs).vieb
                     spotify
                 ];
         };
