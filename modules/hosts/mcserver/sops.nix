@@ -1,11 +1,10 @@
 {
-    flake.nixosModules.sops = {
+    flake.nixosModules.sops-dc0n1 = {
         sops = {
             defaultSopsFile = ../secrets.yaml;
             age.keyFile = "/var/lib/sops-nix/key.txt";
 
             secrets = {
-                ca_jwk_pass = { };
                 "cloudflare_tunnel_creds" = {
                     owner = "sweatycircle439";
                     group = "users";

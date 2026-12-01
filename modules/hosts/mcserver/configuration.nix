@@ -26,7 +26,7 @@
 
             self.nixosModules.base-system
             self.nixosModules.wsvpn
-            self.nixosModules.sops
+            self.nixosModules.sops-dc0n1
             self.nixosModules.cdn
             self.nixosModules.caddy
             self.nixosModules.deploy

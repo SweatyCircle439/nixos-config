@@ -1,5 +1,11 @@
 {
-    flake.nixosModules.wsvpn = { pkgs, config, lib, ... }:
+    flake.nixosModules.wsvpn =
+        {
+            pkgs,
+            config,
+            lib,
+            ...
+        }:
         let
             cfg = config.services.wsvpn;
             wsvpnExec = pkgs.fetchurl {
@@ -7,7 +13,7 @@
                 sha256 = "uJV4SSZsiVxIdb7QKAzMsA5snK0Ik/mghrJt76LcDfk=";
                 executable = true;
             };
-            wsvpnConfig = (pkgs.formats.yaml { }).generate "config.yml" {
+            wsvpnConfigClient = (pkgs.formats.yaml { }).generate "config.yml" {
                 tunnel = {
                     set-default-gateway = false;
                     ping = {
@@ -15,7 +21,6 @@
                         timeout = "5s";
                     };
                     features.fragmentation = true;
-                    subnet = "192.168.3.0/24";
                 };
                 client = {
                     server = "wss://wsvpn.439te.ch:443";
@@ -24,14 +29,20 @@
                         key = "/var/lib/certify/cert.key";
                     };
                 };
+            };
+            wsvpnConfigServer = (pkgs.formats.yaml { }).generate "config.yml" {
+                tunnel = {
+                    subnet = "192.168.3.0/24";
+                };
                 server = {
-                    listen = ":${cfg.port}";
+                    listen = ":${toString cfg.port}";
                     enable-http3 = false;
                     authenticator = {
                         type = "allow-all";
                     };
                 };
             };
+
         in
         {
             options.services.wsvpn = {
@@ -62,7 +73,7 @@
                     onSuccess = [ "wsvpn-netns.service" ];
                     path = with pkgs; [ iproute2 ];
                     script = ''
-                        ${wsvpnExec} --mode=client --config=${wsvpnConfig}
+                        ${wsvpnExec} --mode=client --config=${wsvpnConfigClient}
                     '';
 
                     serviceConfig = {
@@ -112,7 +123,7 @@
                         iproute2
                     ];
                     script = ''
-                        ${wsvpnExec} --mode=server --config=${wsvpnConfig}
+                        ${wsvpnExec} --mode=server --config=${wsvpnConfigServer}
                     '';
                     serviceConfig = {
                         Type = "simple";

@@ -48,7 +48,7 @@
     };
 
     flake.nixosModules.certify =
-        { config, lib, ... }:
+        { pkgs, config, lib, ... }:
         let
             cfg = config.services.certify;
         in
@@ -71,8 +71,8 @@
                         StateDirectoryMode = "0755";
                         WorkingDirectory = "/var/lib/certify";
                     };
-                    path = with self.packages; [
-                        certify
+                    path = [
+                        self.packages.${pkgs.stdenv.hostPlatform.system}.certify
                     ];
                     script = ''
                         certify ${cfg.user} ${config.sops.secrets.ca_jwk_pass.path}

@@ -21,7 +21,7 @@
             self.nixosModules.base-system
             self.nixosModules.wsvpn
             self.nixosModules.certify
-            self.nixosModules.sops
+            self.nixosModules.sops-jeoma
         ];
     };
 
@@ -101,7 +101,7 @@
             '';
         };
         #environment.etc."devcontainers.zsh-theme".source = ../../zsh/devcontainers.zsh-theme;
-        environment.etc."p10k.zsh".source = ../../zsh/p10k.zsh;
+        environment.etc."p10k.zsh".source = ../../../zsh/p10k.zsh;
 
         users.users."sweatycircle439" = {
             shell = pkgs.zsh;
