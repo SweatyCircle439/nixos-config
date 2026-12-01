@@ -90,21 +90,21 @@
         # Define a user account. Don't forget to set a password with ‘passwd’.
         users.groups.plugdev = { };
 
-        programs.zsh = {
-            enable = true;
-            promptInit = ''
-                autoload -U colors && colors
-                setopt prompt_subst
-                source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
-                [[ ! -f /etc/p10k.zsh ]] || source /etc/p10k.zsh
-                #source /etc/devcontainers.zsh-theme
-            '';
-        };
+        #programs.zsh = {
+        #    enable = true;
+        #    promptInit = ''
+        #        autoload -U colors && colors
+        #        setopt prompt_subst
+        #        source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+        #        [[ ! -f /etc/p10k.zsh ]] || source /etc/p10k.zsh
+        #        #source /etc/devcontainers.zsh-theme
+        #    '';
+        #};
         #environment.etc."devcontainers.zsh-theme".source = ../../zsh/devcontainers.zsh-theme;
-        environment.etc."p10k.zsh".source = ../../../zsh/p10k.zsh;
+        # environment.etc."p10k.zsh".source = ../../../zsh/p10k.zsh;
 
         users.users."sweatycircle439" = {
-            shell = pkgs.zsh;
+            shell = self.packages.${pkgs.stdenv.hostPlatform.system}.zsh;
             isNormalUser = true;
             description = "SweatyCircle439";
             extraGroups = [
