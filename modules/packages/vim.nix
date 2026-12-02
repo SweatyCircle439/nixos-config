@@ -19,6 +19,7 @@
                     git
                     bat
                     coreutils
+                    gh
                 ];
                 package = pkgs.vim-full.customize {
                     vimrcConfig = {
