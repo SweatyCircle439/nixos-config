@@ -20,6 +20,7 @@
                     bat
                     coreutils
                     gh
+                    luajit
                 ];
                 package = pkgs.vim-full.customize {
                     vimrcConfig = {
@@ -37,6 +38,8 @@
                                 vim-one
                                 vim-SyntaxRange
                                 fzf-vim
+                                gitgutter
+                                vim-flog
                                 (pkgs.vimUtils.buildVimPlugin {
                                     pname = "vim-svelte-plugin";
                                     version = "unstable";
