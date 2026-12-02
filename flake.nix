@@ -16,6 +16,7 @@
     };
     inputs.flake-parts.url = "github:hercules-ci/flake-parts";
     inputs.import-tree.url = "github:vic/import-tree";
+    inputs.wrappers.url = "github:lassulus/wrappers";
 
     outputs = inputs:
         inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
