@@ -259,15 +259,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795187493,
-        "narHash": "sha256-TAXfSlVzjSxvZIhqi08cHMkw7+IUOWAUbqTwE8VN/XM=",
-        "owner": "tejing1",
+        "lastModified": 1796301319,
+        "narHash": "sha256-WEo5erMOsVq0xMzUNhGj61bKtPHX/DjFdNvsB7SZilQ=",
+        "owner": "sweatycircle439",
         "repo": "vieb-nix",
-        "rev": "8697b76a5237b8fb02ab8eea0faab4698f7ed9ab",
+        "rev": "e993d4528b4ce0a697a7274108dee2fc8edc9c54",
         "type": "github"
       },
       "original": {
-        "owner": "tejing1",
+        "owner": "sweatycircle439",
+        "ref": "feature/drm",
         "repo": "vieb-nix",
         "type": "github"
       }

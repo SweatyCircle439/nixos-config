@@ -8,7 +8,7 @@
     inputs.nix-minecraft.url = "github:Infinidoge/nix-minecraft";
     inputs.sops-nix.url = "github:Mic92/sops-nix";
     inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-    inputs.vieb-nix.url = "github:tejing1/vieb-nix";
+    inputs.vieb-nix.url = "github:sweatycircle439/vieb-nix/feature/drm";
     inputs.vieb-nix.inputs.nixpkgs.follows = "nixpkgs";
     inputs.home-manager = {
         url = "github:nix-community/home-manager/release-26.05";

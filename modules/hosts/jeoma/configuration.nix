@@ -151,7 +151,7 @@
                     jetbrains.idea
                     jetbrains.datagrip
                     chromium
-                    (inputs.vieb-nix.packagesFunc pkgs).vieb
+                    self.packages.${pkgs.stdenv.hostPlatform.system}.vieb
                     spotify
                 ];
         };
@@ -178,7 +178,7 @@
         # List packages installed in system profile.
         # You can use https://search.nixos.org/ to find more packages (and options).
         environment.systemPackages = with pkgs; [
-            self.packages.x86_64-linux.vim
+            self.packages.${pkgs.stdenv.hostPlatform.system}.vim
             wget
             git
             gh
@@ -196,11 +196,6 @@
             sops
             minio-client
             fzf
-            ripgrep
-            bat
-            nil
-            nixfmt
-            nixd
         ];
 
         #  boot.extraModprobeConfig = ''
