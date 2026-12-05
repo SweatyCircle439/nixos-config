@@ -10,6 +10,8 @@
     inputs.sops-nix.inputs.nixpkgs.follows = "nixpkgs";
     inputs.vieb-nix.url = "github:sweatycircle439/vieb-nix/feature/drm";
     inputs.vieb-nix.inputs.nixpkgs.follows = "nixpkgs";
+    inputs.electron-castlabs.url = "github:SweatyCircle439/nix-castlabs-electron";
+    inputs.electron-castlabs.inputs.nixpkgs.follows = "nixpkgs";
     inputs.home-manager = {
         url = "github:nix-community/home-manager/release-26.05";
         inputs.nixpkgs.follows = "nixpkgs";
@@ -18,8 +20,7 @@
     inputs.import-tree.url = "github:vic/import-tree";
     inputs.wrappers.url = "github:lassulus/wrappers";
 
-    outputs = inputs:
-        inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
+    outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
     # outputs = { self, nixpkgs, sops-nix, nix-minecraft, home-manager, ... }@attrs:
     # {

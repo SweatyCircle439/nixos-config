@@ -6,7 +6,7 @@
     perSystem =
         { pkgs, lib, ... }:
         let
-            vieb = inputs.vieb-nix.packages.${pkgs.stdenv.hostPlatform.system}.vieb-drm.overrideAttrs (
+            vieb = (inputs.vieb-nix.packages.${pkgs.stdenv.hostPlatform.system}.vieb.override { electron = inputs.electron-castlabs.packages.x86_64-linux.default; } ).overrideAttrs (
                 finalAttrs: old: {
                     version = "13.0.0-dev";
                     src = pkgs.fetchFromGitHub {

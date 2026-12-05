@@ -152,7 +152,7 @@
                     jetbrains.datagrip
                     chromium
                     self.packages.${pkgs.stdenv.hostPlatform.system}.vieb
-                    spotify
+                    self.packages.${pkgs.stdenv.hostPlatform.system}.spotify
                 ];
         };
 
