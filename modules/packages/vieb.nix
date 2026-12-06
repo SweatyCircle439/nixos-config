@@ -76,17 +76,6 @@
                     "--datafolder" = "$HOME/.browserData/main";
                 };
             };
-            flake.nixosModules.vieb-default = {
-                xdg.mime.defaultApplications = {
-                    "text/html" = "vieb.desktop";
-                    "x-scheme-handler/http" = "vieb.desktop";
-                    "x-scheme-handler/https" = "vieb.desktop";
-                    "x-scheme-handler/about" = "vieb.desktop";
-                    "x-scheme-handler/vieb" = "vieb.desktop";
-                    "x-scheme-handler/unknown" = "vieb.desktop";
-                };
-                environment.sessionVariables.BROWSER = "vieb";
-            };
             packages.spotify = erwic {
                 url = "https://open.spotify.com";
                 name = "Spotify";
@@ -96,4 +85,15 @@
                 };
             };
         };
+    flake.nixosModules.vieb-default = {
+        xdg.mime.defaultApplications = {
+            "text/html" = "vieb.desktop";
+            "x-scheme-handler/http" = "vieb.desktop";
+            "x-scheme-handler/https" = "vieb.desktop";
+            "x-scheme-handler/about" = "vieb.desktop";
+            "x-scheme-handler/vieb" = "vieb.desktop";
+            "x-scheme-handler/unknown" = "vieb.desktop";
+        };
+        environment.sessionVariables.BROWSER = "vieb";
+    };
 }
