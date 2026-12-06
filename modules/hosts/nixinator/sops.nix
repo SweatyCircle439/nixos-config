@@ -10,6 +10,7 @@
                     owner = "sweatycircle439";
                     group = "users";
                 };
+                restic_rclone = { };
             };
         };
     };
