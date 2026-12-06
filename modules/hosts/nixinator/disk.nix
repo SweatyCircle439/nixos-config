@@ -94,6 +94,7 @@
                         ".browserData"
                         "projects"
                         "nixos-config"
+                        ".config/github-copilot"
                     ];
                     files = [
                         ".zsh_history"
