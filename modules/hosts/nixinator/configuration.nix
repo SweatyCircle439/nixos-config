@@ -9,11 +9,11 @@
 }:
 
 {
-    flake.nixosConfigurations.jeoma = inputs.nixpkgs.lib.nixosSystem {
+    flake.nixosConfigurations.nixinator = inputs.nixpkgs.lib.nixosSystem {
         modules = [
-            self.nixosModules.host-jeoma
-            self.nixosModules.hardware-jeoma
-            (import ../../../lib/nixos-home.nix ../../../homes/jeoma/home.nix "sweatycircle439" inputs)
+            self.nixosModules.host-nixinator
+            self.nixosModules.hardware-nixinator
+            (import ../../../lib/nixos-home.nix ../../../homes/nixinator/home.nix "sweatycircle439" inputs)
 
             inputs.sops-nix.nixosModules.default
             inputs.home-manager.nixosModules.default
@@ -21,14 +21,14 @@
             self.nixosModules.base-system
             self.nixosModules.wsvpn
             self.nixosModules.certify
-            self.nixosModules.sops-jeoma
+            self.nixosModules.sops-nixinator
         ];
     };
 
-    flake.nixosModules.host-jeoma = { pkgs, ... }: {
+    flake.nixosModules.host-nixinator = { pkgs, ... }: {
         #  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
-        networking.hostName = "jeoma"; # Define your hostname.
+        networking.hostName = "nixinator"; # Define your hostname.
         # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
         # Configure network proxy if necessary

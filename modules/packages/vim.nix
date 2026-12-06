@@ -88,8 +88,8 @@
                                                     ];
                                                     nixpkgs.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").inputs.nixpkgs { }";
                                                     options = {
-                                                        nixos.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.jeoma.options";
-                                                        # jeoma_home.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").homeConfigurations.jeoma.options";
+                                                        nixos.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.nixinator.options";
+                                                        # nixinator.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").homeConfigurations.nixinator.options";
 
                                                         # mcserver.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.mcserver.options";
                                                     };

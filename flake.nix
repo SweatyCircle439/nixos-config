@@ -24,11 +24,11 @@
 
     # outputs = { self, nixpkgs, sops-nix, nix-minecraft, home-manager, ... }@attrs:
     # {
-    #     nixosConfigurations.jeoma = nixpkgs.lib.nixosSystem {
+    #     nixosConfigurations.nixinator = nixpkgs.lib.nixosSystem {
     #         system = "x86_64-linux";
     #         specialArgs = attrs;
     #         modules = [
-    #             ./hosts/jeoma/configuration.nix
+    #             ./hosts/nixinator/configuration.nix
     #             home-manager.nixosModules.default
     #             sops-nix.nixosModules.sops
     #             {
@@ -36,7 +36,7 @@
     #                     useGlobalPkgs = true;
     #                     useUserPackages = true;
     #                     extraSpecialArgs = { inherit attrs; };
-    #                     users.sweatycircle439 = ./hosts/jeoma/home.nix;
+    #                     users.sweatycircle439 = ./hosts/nixinator/home.nix;
     #                 };
     #             }
     #         ];
