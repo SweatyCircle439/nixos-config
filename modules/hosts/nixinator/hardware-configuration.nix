@@ -26,34 +26,34 @@
             boot.kernelModules = [ "kvm-intel" ];
             boot.extraModulePackages = [ ];
 
-            fileSystems."/" = {
-                device = "/dev/mapper/luks-ec262172-b3b2-43ac-b335-5b977db2d048";
-                fsType = "btrfs";
-            };
+            # fileSystems."/" = {
+            #     device = "/dev/mapper/luks-ec262172-b3b2-43ac-b335-5b977db2d048";
+            #     fsType = "btrfs";
+            # };
 
             boot.initrd.luks.devices."luks-ec262172-b3b2-43ac-b335-5b977db2d048".device =
                 "/dev/disk/by-uuid/ec262172-b3b2-43ac-b335-5b977db2d048";
 
-            fileSystems."/home" = {
-                device = "/dev/mapper/luks-ec262172-b3b2-43ac-b335-5b977db2d048";
-                fsType = "btrfs";
-                options = [ "subvol=home" ];
-            };
+            # fileSystems."/home" = {
+            #     device = "/dev/mapper/luks-ec262172-b3b2-43ac-b335-5b977db2d048";
+            #     fsType = "btrfs";
+            #     options = [ "subvol=home" ];
+            # };
 
-            fileSystems."/nix" = {
-                device = "/dev/mapper/luks-ec262172-b3b2-43ac-b335-5b977db2d048";
-                fsType = "btrfs";
-                options = [ "subvol=nix" ];
-            };
+            # fileSystems."/nix" = {
+            #     device = "/dev/mapper/luks-ec262172-b3b2-43ac-b335-5b977db2d048";
+            #     fsType = "btrfs";
+            #     options = [ "subvol=nix" ];
+            # };
 
-            fileSystems."/boot" = {
-                device = "/dev/disk/by-uuid/9A5B-175B";
-                fsType = "vfat";
-                options = [
-                    "fmask=0077"
-                    "dmask=0077"
-                ];
-            };
+            # fileSystems."/boot" = {
+            #     device = "/dev/disk/by-uuid/9A5B-175B";
+            #     fsType = "vfat";
+            #     options = [
+            #         "fmask=0077"
+            #         "dmask=0077"
+            #     ];
+            # };
 
             swapDevices = [ ];
 
