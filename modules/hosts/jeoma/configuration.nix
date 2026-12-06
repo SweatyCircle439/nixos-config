@@ -116,23 +116,10 @@
             ];
             hashedPassword = "$6$XrgrbCp5PW5gouyn$1qm.eW4ah4MTGyvl/rHNz/uxUMrMyqWMoQ3AymKljj523ftrC1cAcxsfMAJN8adXyk8tJS.4ZgEMV86UKnyZX1";
             packages =
-                let
-                    zen-browser =
-                        import
-                            (builtins.fetchTarball {
-                                url = "https://github.com/youwen5/zen-browser-flake/archive/master.tar.gz";
-                                sha256 = "0bfzn0616by638djkvhwv69glnrbfbvk2n5ba11hy9nhc632ddbq";
-                            })
-                            {
-                                inherit pkgs;
-                            };
-                in
                 with pkgs;
                 [
                     thunderbird
                     obsidian
-                    zen-browser.default
-                    jetbrains.webstorm
                     linux-wallpaperengine
                     bitwarden-desktop
                     libreoffice
@@ -141,15 +128,11 @@
                     #pkgs.mcpelauncher-ui-qt
                     vscode
                     rustup
-                    jetbrains.rust-rover
                     probe-rs-tools
-                    jetbrains.clion
                     freecad
                     prismlauncher
                     vlc
                     ghostty
-                    jetbrains.idea
-                    jetbrains.datagrip
                     chromium
                     self.packages.${pkgs.stdenv.hostPlatform.system}.vieb
                     self.packages.${pkgs.stdenv.hostPlatform.system}.spotify
