@@ -96,7 +96,7 @@
                     };
                     script = ''
                         sleep 3
-                        ip netns del homerun || true
+                        (ip netns del homerun || true)
                         ip netns add homerun
                         ip link set tun0 netns homerun
                         ip -n homerun addr add 192.168.3.2 peer 192.168.3.1 dev tun0
@@ -104,7 +104,7 @@
                         ip -n homerun route add default dev tun0
                     '';
                     preStop = ''
-                        ip netns del homerun || true
+                        (ip netns del homerun || true)
                     '';
                 };
 
