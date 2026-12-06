@@ -75,6 +75,7 @@
                     "--disable-quic" = true;
                     "--datafolder" = "$HOME/.browserData/main";
                 };
+                flagSeparator = "=";
             };
             packages.spotify = erwic {
                 url = "https://open.spotify.com";
