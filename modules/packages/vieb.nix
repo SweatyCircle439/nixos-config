@@ -6,22 +6,26 @@
     perSystem =
         { pkgs, lib, ... }:
         let
-            vieb = (inputs.vieb-nix.packages.${pkgs.stdenv.hostPlatform.system}.vieb.override { electron = inputs.electron-castlabs.packages.x86_64-linux.default; } ).overrideAttrs (
-                finalAttrs: old: {
-                    version = "13.0.0-dev";
-                    src = pkgs.fetchFromGitHub {
-                        owner = "Jelmerro";
-                        repo = "vieb";
-                        rev = "feature/v13";
-                        hash = "sha256-u2LKKjqXV5Ac28vh4gN2RbKpxmfZ0cqEVxPaDUbuOsY=";
-                    };
-                    npmDeps = pkgs.fetchNpmDeps {
-                        inherit (finalAttrs) src;
-                        name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-                        hash = "sha256-b0GVFVjsktSee706xapYkGFZukx8z8GBV2nyyT3rr9c=";
-                    };
-                }
-            );
+            vieb =
+                (inputs.vieb-nix.packages.${pkgs.stdenv.hostPlatform.system}.vieb.override {
+                    electron = inputs.electron-castlabs.packages.x86_64-linux.default;
+                }).overrideAttrs
+                    (
+                        finalAttrs: old: {
+                            version = "13.0.0-dev";
+                            src = pkgs.fetchFromGitHub {
+                                owner = "Jelmerro";
+                                repo = "vieb";
+                                rev = "feature/v13";
+                                hash = "sha256-u2LKKjqXV5Ac28vh4gN2RbKpxmfZ0cqEVxPaDUbuOsY=";
+                            };
+                            npmDeps = pkgs.fetchNpmDeps {
+                                inherit (finalAttrs) src;
+                                name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+                                hash = "sha256-b0GVFVjsktSee706xapYkGFZukx8z8GBV2nyyT3rr9c=";
+                            };
+                        }
+                    );
             erwic =
                 {
                     url,
@@ -57,7 +61,8 @@
                                 ];
                             };
                         };
-                        "--datafolder" = "$HOME/config/${name}";
+                        "--datafolder" = "$HOME/.browserData/${name}";
+                        "--disable-quic" = true;
                     };
                     flagSeparator = "=";
                 };
@@ -68,7 +73,19 @@
                 package = vieb;
                 flags = {
                     "--disable-quic" = true;
+                    "--datafolder" = "$HOME/.browserData/main";
                 };
+            };
+            flake.nixosModules.vieb-default = {
+                xdg.mime.defaultApplications = {
+                    "text/html" = "vieb.desktop";
+                    "x-scheme-handler/http" = "vieb.desktop";
+                    "x-scheme-handler/https" = "vieb.desktop";
+                    "x-scheme-handler/about" = "vieb.desktop";
+                    "x-scheme-handler/vieb" = "vieb.desktop";
+                    "x-scheme-handler/unknown" = "vieb.desktop";
+                };
+                environment.sessionVariables.BROWSER = "vieb";
             };
             packages.spotify = erwic {
                 url = "https://open.spotify.com";

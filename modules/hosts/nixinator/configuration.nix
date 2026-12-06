@@ -25,10 +25,11 @@
             self.nixosModules.wsvpn
             self.nixosModules.certify
             self.nixosModules.sops-nixinator
+            self.nixosModules.vieb-default
         ];
     };
 
-    flake.nixosModules.host-nixinator = { pkgs, ... }: {
+    flake.nixosModules.host-nixinator = { config, pkgs, ... }: {
         #  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
         networking.hostName = "nixinator"; # Define your hostname.
@@ -59,7 +60,12 @@
         ];
         programs.dconf.enable = true;
         services.displayManager.defaultSession = "hyprland";
+
         programs.ssh.startAgent = true;
+        programs.ssh.extraConfig = ''
+            AddKeysToAgent yes
+            IdentityFile ${config.sops.secrets.ssh_key_global.path}
+        '';
 
         # Enable the KDE Desktop Environment.
         services.displayManager.sddm.enable = true;

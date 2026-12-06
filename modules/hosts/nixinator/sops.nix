@@ -2,10 +2,14 @@
     flake.nixosModules.sops-nixinator = {
         sops = {
             defaultSopsFile = ../../../secrets.yaml;
-            age.keyFile = "/var/lib/sops-nix/key.txt";
+            age.keyFile = "/persistent/sops.key";
 
             secrets = {
                 ca_jwk_pass = { };
+                ssh_key_global = {
+                    owner = "sweatycircle439";
+                    group = "users";
+                };
             };
         };
     };

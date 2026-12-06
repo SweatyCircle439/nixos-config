@@ -76,5 +76,31 @@
                 };
             };
         };
+
+        preservation = {
+            enable = true;
+
+            preserveAt."/persistent" = {
+                directories = [ ];
+                files = [
+                    {
+                        file = "/etc/machine-id";
+                        inInitrd = true;
+                    }
+                ];
+                users.sweatycircle439 = {
+                    directories = [
+                        ".config/coc"
+                        ".browserData"
+                        "projects"
+                        "nixos-config"
+                    ];
+                    files = [
+                        ".zsh_history"
+                        ".config/sops/age/keys.txt"
+                    ];
+                };
+            };
+        };
     };
 }
