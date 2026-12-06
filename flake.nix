@@ -19,7 +19,9 @@
     inputs.flake-parts.url = "github:hercules-ci/flake-parts";
     inputs.import-tree.url = "github:vic/import-tree";
     inputs.wrappers.url = "github:lassulus/wrappers";
-
+    inputs.disko.url = "github:nix-community/disko";
+    inputs.disko.inputs.nixpkgs.follows = "nixpkgs";
+    inputs.preservation.url = "github:nix-community/preservation";
     outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
     # outputs = { self, nixpkgs, sops-nix, nix-minecraft, home-manager, ... }@attrs:

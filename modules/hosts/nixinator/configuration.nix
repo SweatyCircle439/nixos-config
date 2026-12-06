@@ -13,6 +13,7 @@
         modules = [
             self.nixosModules.host-nixinator
             self.nixosModules.hardware-nixinator
+            self.nixosModules.disk-nixinator
             (import ../../../lib/nixos-home.nix ../../../homes/nixinator/home.nix "sweatycircle439" inputs)
 
             inputs.sops-nix.nixosModules.default
