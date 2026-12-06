@@ -58,6 +58,7 @@
                         "/persistent" = {
                             mountOptions = [
                                 "subvol=persistent"
+                                "compress=zstd:3"
                                 "noatime"
                             ];
                             mountpoint = "/persistent";
@@ -66,6 +67,7 @@
                         "/nix" = {
                             mountOptions = [
                                 "subvol=nix"
+                                "compress=zstd:3"
                                 "noatime"
                             ];
                             mountpoint = "/nix";
