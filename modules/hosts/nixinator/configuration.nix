@@ -18,6 +18,8 @@
 
             inputs.sops-nix.nixosModules.default
             inputs.home-manager.nixosModules.default
+            inputs.disko.nixosModules.default
+            inputs.preservation.nixosModules.default
 
             self.nixosModules.base-system
             self.nixosModules.wsvpn
