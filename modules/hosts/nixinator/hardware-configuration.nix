@@ -31,8 +31,8 @@
             #     fsType = "btrfs";
             # };
 
-            boot.initrd.luks.devices."luks-ec262172-b3b2-43ac-b335-5b977db2d048".device =
-                "/dev/disk/by-uuid/ec262172-b3b2-43ac-b335-5b977db2d048";
+            # boot.initrd.luks.devices."luks-ec262172-b3b2-43ac-b335-5b977db2d048".device =
+            #     "/dev/disk/by-uuid/ec262172-b3b2-43ac-b335-5b977db2d048";
 
             # fileSystems."/home" = {
             #     device = "/dev/mapper/luks-ec262172-b3b2-43ac-b335-5b977db2d048";
