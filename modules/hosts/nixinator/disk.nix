@@ -90,7 +90,7 @@
                 ];
                 users.sweatycircle439 = {
                     directories = [
-                        ".config/coc"
+                        ".config/coc/extensions"
                         ".browserData"
                         "projects"
                         "nixos-config"
