@@ -100,6 +100,11 @@
                         ".config/sops/age/keys.txt"
                     ];
                 };
+                users.root = {
+                    directories = [
+                        ".config/coc/extensions"
+                    ];
+                };
             };
         };
     };
