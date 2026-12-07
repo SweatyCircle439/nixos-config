@@ -40,6 +40,7 @@
                                 fzf-vim
                                 gitgutter
                                 vim-flog
+                                indentLine
                                 (pkgs.vimUtils.buildVimPlugin {
                                     pname = "vim-svelte-plugin";
                                     version = "unstable";
@@ -104,13 +105,9 @@
                             }"
                             let g:mapleader = " "
                             syntax on
-                            set tabstop=4
-                            set shiftwidth=4
-                            set expandtab
+
                             set number
                             " set relativenumber
-                            set autoindent
-                            set smartindent
                             filetype plugin indent on
 
                             highlight CocFloating guifg=#cdd6f4 guibg=#1e1e2e
@@ -193,6 +190,20 @@
                             endfunction
 
                             let g:flog_enable_extended_chars=1
+
+                            set tabstop=4
+                            set shiftwidth=4
+                            set expandtab
+                            augroup IdentMyFuckingFilesProperly
+                                autocmd!
+                                autocmd FileType * setlocal tabstop=4 shiftwidth=4 softtabstop=4 expandtab
+                            augroup END
+                            set autoindent
+                            set smartindent
+                            " let g:indent_guides_enable_on_vim_startup = 1
+                            " let g:indent_guides_guide_size = 1
+                            let g:indentLine_char = '┇'
+                            let g:indentLine_color_gui = '#303446'
                         '';
                     };
                 };
