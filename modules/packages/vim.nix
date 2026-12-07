@@ -204,6 +204,8 @@
                             " let g:indent_guides_guide_size = 1
                             let g:indentLine_char = '┇'
                             let g:indentLine_color_gui = '#303446'
+
+                            set clipboard=unnamedplus
                         '';
                     };
                 };
