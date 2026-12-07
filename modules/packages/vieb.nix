@@ -16,7 +16,7 @@
                             src = pkgs.fetchFromGitHub {
                                 owner = "Jelmerro";
                                 repo = "vieb";
-                                rev = "feature/v13";
+                                rev = "39d2c1fe4f2586476df6eb8e85f0527ddc8c3d10";
                                 hash = "sha256-u2LKKjqXV5Ac28vh4gN2RbKpxmfZ0cqEVxPaDUbuOsY=";
                             };
                             npmDeps = pkgs.fetchNpmDeps {
@@ -63,6 +63,7 @@
                         };
                         "--datafolder" = "$HOME/.browserData/${name}";
                         "--disable-quic" = true;
+                        "--ozone-platform" = "wayland";
                     };
                     flagSeparator = "=";
                 };
@@ -74,6 +75,7 @@
                 flags = {
                     "--disable-quic" = true;
                     "--datafolder" = "$HOME/.browserData/main";
+                    "--ozone-platform" = "wayland";
                 };
                 flagSeparator = "=";
             };
