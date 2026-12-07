@@ -26,6 +26,7 @@
             self.nixosModules.certify
             self.nixosModules.sops-nixinator
             self.nixosModules.vieb-default
+            self.nixosModules.networking-wireless
         ];
     };
 
