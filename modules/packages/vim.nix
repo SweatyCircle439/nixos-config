@@ -117,7 +117,7 @@
                             highlight CocFloatBorder guifg=#585b70 guibg=#1e1e2e
                             highlight CocMenuSel guifg=#cdd6f4 guibg=#45475a
                             "source ~/.vim/theme.vim
-                            colorscheme catpuccin
+                            colorscheme catppuccin
                             silent! AirlineTheme one
                             let g:fzf_colors =
                                 \ { 'fg':      ['fg', 'Normal'],
