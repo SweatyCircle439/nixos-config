@@ -172,7 +172,7 @@
         environment.systemPackages = with pkgs; [
             self.packages.${pkgs.stdenv.hostPlatform.system}.vim
             wget
-            git
+            self.packages.${pkgs.stdenv.hostPlatform.system}.git
             gh
             pkgs.bun
             rclone
