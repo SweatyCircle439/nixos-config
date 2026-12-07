@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 
 {
     perSystem =
@@ -16,7 +16,7 @@
                     nodejs
                     fzf
                     ripgrep
-                    git
+                    self.packages.${system}.git
                     bat
                     coreutils
                     gh
