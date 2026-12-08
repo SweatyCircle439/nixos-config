@@ -5,7 +5,7 @@
 
 {
     perSystem =
-        { system, pkgs }:
+        { system, pkgs, ... }:
         {
             packages.fsel = inputs.wrappers.lib.wrapPackage {
                 inherit pkgs;
