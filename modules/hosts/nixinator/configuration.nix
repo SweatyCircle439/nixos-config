@@ -173,7 +173,7 @@
         # You can use https://search.nixos.org/ to find more packages (and options).
         environment.systemPackages = with pkgs; [
             uwsm
-            inputs.fsel.packages.${pkgs.stdenv.hostPlatform.system}.default
+            self.packages.${pkgs.stdenv.hostPlatform.system}.default
             self.packages.${pkgs.stdenv.hostPlatform.system}.vim
             wget
             self.packages.${pkgs.stdenv.hostPlatform.system}.git
