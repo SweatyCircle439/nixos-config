@@ -41,6 +41,7 @@
                                 gitgutter
                                 vim-flog
                                 indentLine
+                                undotree
                                 (pkgs.vimUtils.buildVimPlugin {
                                     pname = "vim-svelte-plugin";
                                     version = "unstable";
@@ -175,6 +176,10 @@
                             nnoremap <leader>r :Rg<cr>
                             nnoremap <leader>e :Files<cr>
                             nnoremap <leader>b :Buffers<cr>
+                            nmap <leader>u :UndotreeToggle<cr>
+                            nmap <leader>q :GitGutterQuickFix<cr>
+                            nmap <leader>s :GitGutterStageHunk<cr>
+                            nmap <leader>g :vert Flogsplit<cr>
                             nmap <silent> <leader>f <Plug>(coc-format)
                             xmap <silent> <leader>f <Plug>(coc-format-selected)
 
@@ -206,6 +211,8 @@
                             let g:indentLine_color_gui = '#303446'
 
                             set clipboard=unnamedplus
+
+                            GitGutterLineHighlightsEnable
                         '';
                     };
                 };
