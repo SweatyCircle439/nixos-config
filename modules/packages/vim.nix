@@ -211,8 +211,6 @@
                             let g:indentLine_color_gui = '#303446'
 
                             set clipboard=unnamedplus
-
-                            GitGutterLineHighlightsEnable
                         '';
                     };
                 };
