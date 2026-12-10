@@ -183,12 +183,12 @@
                                             follow-other-border = colors.crust;
                                             follow-other-hover = "#bbb7";
 
-                                            suggestions-border = "#777";
-                                            suggestions-bg = "#444";
-                                            suggestions-selected = "#666";
-                                            suggestions-searchwords = "#fcf";
-                                            suggestions-url = "#bff";
-                                            suggestions-file = "#ffb";
+                                            suggestions-border = colors.surface-0;
+                                            suggestions-bg = colors.mantle;
+                                            suggestions-selected = colors.base;
+                                            suggestions-searchwords = colors.mauve;
+                                            suggestions-url = colors.sky;
+                                            suggestions-file = colors.yellow;
 
                                             notification-border = "#111";
                                             notification-date = "#aaa";
