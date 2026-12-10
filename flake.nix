@@ -23,6 +23,7 @@
     inputs.disko.inputs.nixpkgs.follows = "nixpkgs";
     inputs.preservation.url = "github:nix-community/preservation";
     inputs.fsel.url = "github:Mjoyufull/fsel";
+    inputs.nix-css.url = "github:ursi/nix-css";
     outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
     # outputs = { self, nixpkgs, sops-nix, nix-minecraft, home-manager, ... }@attrs:
