@@ -85,6 +85,9 @@
                         name = "viebrc";
                         text = ''
                             set redirecttohttp
+                            set restoretabs=pinned
+                            set dialogconfirm=show
+                            set dialogprompt=show
                             colorscheme ${
                                 (inputs.nix-css { system = system; } (
                                     let
@@ -261,6 +264,16 @@
                                                 animation = "none";
                                                 # background = "${colors.text}33";
                                                 border = "2px solid ${colors.text}";
+                                            };
+                                            "#tabs" = {
+                                                justify-content = "center";
+                                                background = colors.crust;
+                                            };
+                                            "#tabs .pinned" = {
+                                                padding = "5px !important";
+                                                border = "1px solid ${colors.text}";
+                                                margin-left = "3px";
+                                                margin-bottom = "3px";
                                             };
                                         };
                                     }
