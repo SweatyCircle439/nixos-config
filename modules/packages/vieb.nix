@@ -121,12 +121,12 @@
                                         css-imports.urls = [ "builtin:verticaltabsright.css" ];
 
                                         variables = {
-                                            bg = colors.mantle;
+                                            bg = colors.base;
                                             fg = colors.text;
                                             tab-background = colors.base;
                                             tab-suspended = colors.crust;
                                             visible-tab = colors.surface-0;
-                                            tab-split = colors.green;
+                                            tab-split = colors.teal;
                                             tab-audio = colors.sky;
                                             tab-muted = colors.blue;
                                             tab-muted-playing = colors.sapphire;
@@ -190,62 +190,62 @@
                                             suggestions-url = colors.sky;
                                             suggestions-file = colors.yellow;
 
-                                            notification-border = "#111";
-                                            notification-date = "#aaa";
-                                            notification-permission = "#aaa";
+                                            notification-border = colors.crust;
+                                            notification-date = colors.subtext-0;
+                                            notification-permission = colors.subtext-0;
                                             notification-dialog = "var(--notification-permission)";
-                                            notification-error = "#f33";
-                                            notification-warning = "#fd0";
-                                            notification-info = "#0cf";
-                                            notification-success = "#3f3";
+                                            notification-error = colors.red;
+                                            notification-warning = colors.peach;
+                                            notification-info = colors.teal;
+                                            notification-success = colors.green;
 
-                                            url-hover-fg = "#000";
-                                            url-hover-bg = "#fff9";
-                                            screenshot-highlight = "#f90";
+                                            url-hover-fg = colors.crust;
+                                            url-hover-bg = "${colors.text}99";
+                                            screenshot-highlight = colors.teal;
                                             screenshot-highlight-background = "#f907";
 
-                                            link-color = "#0cf";
-                                            link-underline = "#059";
-                                            scrollbar-bg = "#444";
-                                            scrollbar-thumb = "#bbb9";
-                                            button-disabled = "#999";
-                                            code-fg = "#fff";
-                                            code-bg = "#111";
-                                            code-command = "#f88";
-                                            placeholder-text = "#ccc";
-                                            special-page-element-bg = "#444";
-                                            special-page-element-border = "#222";
-                                            input-unfocussed = "#666";
-                                            input-focussed = "#aaa";
-                                            download-progress-fg = "#ccc";
-                                            download-progress-bg = "#666";
-                                            helppage-h1 = "#d33";
-                                            helppage-h2 = "#f76";
-                                            helppage-h3 = "#fb9";
-                                            helppage-countable = "#fc0";
-                                            helppage-range-compat = "#fc0";
-                                            helppage-nativetheme-fg-light = "#aaa";
-                                            helppage-nativetheme-bg-light = "#fff";
-                                            helppage-nativetheme-fg-dark = "#666";
-                                            helppage-nativetheme-bg-dark = "#000";
+                                            link-color = colors.sky;
+                                            link-underline = colors.blue;
+                                            scrollbar-bg = colors.mantle;
+                                            scrollbar-thumb = colors.surface-1;
+                                            button-disabled = colors.overlay-0;
+                                            code-fg = colors.text;
+                                            code-bg = colors.crust;
+                                            code-command = colors.peach;
+                                            placeholder-text = colors.subtext-1;
+                                            special-page-element-bg = colors.mantle;
+                                            special-page-element-border = colors.surface-0;
+                                            input-unfocussed = colors.crust;
+                                            input-focussed = colors.mantle;
+                                            download-progress-fg = colors.teal;
+                                            download-progress-bg = colors.mantle;
+                                            helppage-h1 = colors.peach;
+                                            helppage-h2 = colors.yellow;
+                                            helppage-h3 = colors.green;
+                                            helppage-countable = colors.pink;
+                                            helppage-range-compat = colors.pink;
+                                            helppage-nativetheme-fg-light = colors.crust;
+                                            helppage-nativetheme-bg-light = colors.text;
+                                            helppage-nativetheme-fg-dark = colors.text;
+                                            helppage-nativetheme-bg-dark = colors.crust;
                                             history-current-page-highlight = "var(--helppage-h1)";
 
                                             syntax-fg = "var(--fg)";
                                             syntax-bg = "var(--bg)";
-                                            syntax-keyword = "#f77";
-                                            syntax-entity = "#daf";
-                                            syntax-constant = "#8cf";
-                                            syntax-string = "#adf";
-                                            syntax-variable = "#fa5";
-                                            syntax-comment = "#89a";
-                                            syntax-entity-tag = "#8e8";
-                                            syntax-markup-heading = "#27e";
-                                            syntax-markup-list = "#fc6";
-                                            syntax-markup-emphasis = "#cde";
-                                            syntax-markup-addition-fg = "#bfb";
-                                            syntax-markup-addition-bg = "#041";
-                                            syntax-markup-deletion-fg = "#fdd";
-                                            syntax-markup-deletion-bg = "#600";
+                                            syntax-keyword = colors.red;
+                                            syntax-entity = colors.mauve;
+                                            syntax-constant = colors.blue;
+                                            syntax-string = colors.sky;
+                                            syntax-variable = colors.peach;
+                                            syntax-comment = colors.subtext-0;
+                                            syntax-entity-tag = colors.green;
+                                            syntax-markup-heading = colors.blue;
+                                            syntax-markup-list = colors.yellow;
+                                            syntax-markup-emphasis = colors.subtext-1;
+                                            syntax-markup-addition-fg = colors.green;
+                                            syntax-markup-addition-bg = colors.overlay-0;
+                                            syntax-markup-deletion-fg = colors.red;
+                                            syntax-markup-deletion-bg = colors.overlay-0;
 
                                             failedload-main-bg = "var(--tab-background)";
 
@@ -254,6 +254,14 @@
                                             filebrowser-file = "var(--suggestions-url)";
                                             filebrowser-breadcrumb = "var(--suggestions-url)";
                                             filebrowser-error = "var(--notification-error)";
+                                        };
+
+                                        rules = { 
+                                            "#app #pointer" = {
+                                                animation = "none";
+                                                # background = "${colors.text}33";
+                                                border = "2px solid ${colors.text}";
+                                            };
                                         };
                                     }
                                 )).bundle
