@@ -11,6 +11,7 @@
                     group = "users";
                 };
                 restic_rclone = { };
+                garage_master_rclone = { };
             };
         };
     };
