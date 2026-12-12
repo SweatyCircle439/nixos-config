@@ -76,25 +76,33 @@
                                             #         nix.flake.autoArchive = true;
                                             #     };
                                             # };
-                                            languageserver.nixd = {
-                                                command = lib.getExe pkgs.nixd;
-                                                filetypes = [ "nix" ];
-                                                rootPatterns = [
-                                                    "flake.nix"
-                                                    ".git"
-                                                ];
-                                                settings.nixd = {
-                                                    formatting.command = [
-                                                        (lib.getExe pkgs.nixfmt)
-                                                        "--indent=4"
+                                            languageserver = {
+                                                nixd = {
+                                                    command = lib.getExe pkgs.nixd;
+                                                    filetypes = [ "nix" ];
+                                                    rootPatterns = [
+                                                        "flake.nix"
+                                                        ".git"
                                                     ];
-                                                    nixpkgs.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").inputs.nixpkgs { }";
-                                                    options = {
-                                                        nixos.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.nixinator.options";
-                                                        # nixinator.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").homeConfigurations.nixinator.options";
+                                                    settings.nixd = {
+                                                        formatting.command = [
+                                                            (lib.getExe pkgs.nixfmt)
+                                                            "--indent=4"
+                                                        ];
+                                                        nixpkgs.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").inputs.nixpkgs { }";
+                                                        options = {
+                                                            nixos.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.nixinator.options";
+                                                            # nixinator.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").homeConfigurations.nixinator.options";
 
-                                                        # mcserver.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.mcserver.options";
+                                                            # mcserver.expr = "import (builtins.getFlake \"/home/sweatycircle439/nixos-config\").nixosConfigurations.mcserver.options";
+                                                        };
                                                     };
+                                                };
+                                                tailwind = {
+                                                    command = lib.getExe pkgs.tailwindcss-language-server;
+                                                    args = ["--stdio"];
+                                                    filetypes = ["css" "html" "javascript" "typescript" "svelte"];
+                                                    rootPatterns = ["package.json" ".git" "vite.config.js" "vite.config.ts"];
                                                 };
                                             };
                                             "diagnostic.virtualText" = true;
