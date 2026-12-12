@@ -102,9 +102,12 @@ in
             (mkBind [ mod "J" ] (dspFocusDirection "down"))
             (mkBind [ mod "K" ] (dspFocusDirection "up"))
             (mkBind [ mod "L" ] (dspFocusDirection "right"))
-            (mkBind [ mod "I" ] (dspSetMaster))
-            (mkBind [ mod "D" ] (dspClose))
+            (mkBind [ mod "I" ] dspSetMaster)
+            (mkBind [ mod "D" ] dspClose)
             (mkBind [ mod "RETURN" ] (dspExec "hyprlock"))
+            (mkBind [ "XF86AudioRaiseVolume" ] (dspExec "swayosd-client --output-volume raise"))
+            (mkBind [ "XF86AudioLowerVolume" ] (dspExec "swayosd-client --output-volume lower"))
+            (mkBind [ "XF86AudioMute" ] (dspExec "swayosd-client --output-volume mute-toggle"))
         ]
         ++ (
             # workspaces
@@ -122,6 +125,16 @@ in
                 ) 9
             )
         );
+        on = {
+            _args = [
+                "hyprland.start"
+                (lib.generators.mkLuaInline ''
+                    function()
+                        hl.exec_cmd("swayosd-server")
+                    end
+                '')
+            ];
+        };
     };
     programs.hyprlock.enable = true;
     programs.hyprlock.settings = {
