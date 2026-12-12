@@ -189,7 +189,6 @@
             platformio
             docker
             sops
-            minio-client
             fzf
         ];
 
