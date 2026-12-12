@@ -333,16 +333,16 @@
                         sha512 = "62iKMMUHojTRO9qZwfrlmY4sn+0JC7MpYRSs3soneRSOtkb3LBiYUHBhjuvioNW2xvgUY/Gl/2AMS/LT2stgrA==";
                     };
                     "plugins/EssentialsXSpawn.jar" = pkgs.fetchurl {
-                        url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXSpawn-2.22.1-dev+28-f8724e2.jar";
-                        sha256 = "1qy6ihdx071dn044y1qd23p1fwa4nbb69ipknbs794msqcp3yz3h";
+                        url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXSpawn-2.22.1-dev+29-f25c56a.jar";
+                        hash = "sha256-zv3jcEXL7V2VVuYOangQYa67hwqj3gmeI0KLNHewOtk=";
                     };
                     "plugins/EssentialsXChat.jar" = pkgs.fetchurl {
-                        url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXChat-2.22.1-dev+28-f8724e2.jar";
-                        sha256 = "0qdrcrkac9rxsj9zxqg01sb6aq34v214s6g67kxw07dwl3lvv823";
+                        url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsXChat-2.22.1-dev+29-f25c56a.jar";
+                        hash = "sha256-gmgAejvaQyQewTB4H1b11qgCH7+IZd6ygasCSq93ges=";
                     };
                     "plugins/EssentialsX.jar" = pkgs.fetchurl {
-                        url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsX-2.22.1-dev+28-f8724e2.jar";
-                        sha256 = "0aarv6mrj6918f3hjagqdk3k7n3jf9x0gg8nwn0mv920gkmiz2jv";
+                        url = "https://ci.ender.zone/job/EssentialsX/lastSuccessfulBuild/artifact/jars/EssentialsX-2.22.1-dev+29-f25c56a.jar";
+                        hash = "sha256-oEW0uN/egLAsj2WtGRnv0e2xM/dFdmrEa1iVM9VnHAM=";
                     };
                     "plugins/CustomOreGen.jar" = pkgs.fetchurl {
                         url = "https://cdn.modrinth.com/data/WjzaSIyu/versions/AMUJ2fNz/CustomOreGen-1.3.40-SNAPSHOT.jar";

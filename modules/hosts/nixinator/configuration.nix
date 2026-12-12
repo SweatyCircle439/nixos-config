@@ -190,6 +190,7 @@
             docker
             sops
             fzf
+            awscli2
         ];
 
         #  boot.extraModprobeConfig = ''
