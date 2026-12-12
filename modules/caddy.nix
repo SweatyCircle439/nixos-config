@@ -20,10 +20,10 @@
             caddyGlobal = # mkTLS "verify_if_given" +
             ''
                 tls /var/lib/acme/439te.ch/fullchain.pem /var/lib/acme/439te.ch/key.pem 
-                @origin header_regexp origin Origin ^(https://([a-z0-9-]+\.)?439te.ch|https?://(localhost|127\.0\.0.\1)(:[0-9]+)?)$
+                @origin header_regexp origin Origin ^(https://([a-z0-9-]+\.)?439te.ch|https?://(localhost|127\.0\.0\.1)(:[0-9]+)?)$
                 @preflight {
                     method OPTIONS
-                    header_regexp origin Origin ^(https://([a-z0-9-]+\.)?439te.ch|https?://(localhost|127\.0\.0.\1)(:[0-9]+)?)$
+                    header_regexp origin Origin ^(https://([a-z0-9-]+\.)?439te.ch|https?://(localhost|127\.0\.0\.1)(:[0-9]+)?)$
                 }
 
                 handle @preflight {
@@ -32,7 +32,7 @@
                     header Access-Control-Allow-Headers "Content-Type, Authorization"
                     header Access-Control-Allow-Credentials "true"
                     header Access-Control-Max-Age "3600"
-                    Header Vary Origin
+                    header Vary Origin
                     respond "" 204
                 }
 
