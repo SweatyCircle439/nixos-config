@@ -123,7 +123,7 @@
                                                     settings.tailwindCSS.experimental.classRegex = [
                                                         [
                                                             ''/\*\s*tw\s*\*/\s*\[([\s\S]*?)\n\s*\]''
-                                                            ''["'`]([^"'`]*)["'`]''
+                                                            ''["'`]([^"'`]*)["'`]?''
                                                         ]
                                                     ];
                                                 };

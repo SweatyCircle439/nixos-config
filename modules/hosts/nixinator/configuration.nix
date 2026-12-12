@@ -155,6 +155,7 @@
         ];
         services.udev.extraRules = ''
             SUBSYSTEM=="usb", ATTR{idVendor}=="2e8a", ATTR{idProduct}=="000c", MODE="0660", GROUP="plugdev"
+            SUBSYSTEM=="usb", ATTR{idVendor}=="2341", TAG+="uaccess", GROUP="plugdev"
         '';
 
         # Install firefox.
