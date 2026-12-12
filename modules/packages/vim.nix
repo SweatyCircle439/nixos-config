@@ -55,7 +55,7 @@
                             ];
                         };
                         customRC = ''
-                            let g:coc_global_extensions = ['coc-json', 'coc-css', 'coc-html', 'coc-tsserver', 'coc-svelte', 'coc-tailwindcss', 'coc-git', 'coc-eslint', 'coc-lua']
+                            let g:coc_global_extensions = ['coc-json', 'coc-css', 'coc-html', 'coc-tsserver', 'coc-svelte', 'coc-git', 'coc-eslint', 'coc-lua']
                             let g:coc_config_home = "${
                                 pkgs.linkFarm "coc" {
                                     "coc-settings.json" = pkgs.writeTextFile {
@@ -100,9 +100,32 @@
                                                 };
                                                 tailwind = {
                                                     command = lib.getExe pkgs.tailwindcss-language-server;
-                                                    args = ["--stdio"];
-                                                    filetypes = ["css" "html" "javascript" "typescript" "svelte"];
-                                                    rootPatterns = ["package.json" ".git" "vite.config.js" "vite.config.ts"];
+                                                    env.NODE_OPTIONS = "--require ${pkgs.writeText "oxide-stdout-guard.js" ''
+                                                        if (process.send) {
+                                                            console.log = console.error;
+                                                            console.info = console.error;
+                                                        }
+                                                    ''}";
+                                                    args = [ "--stdio" ];
+                                                    filetypes = [
+                                                        "css"
+                                                        "html"
+                                                        "javascript"
+                                                        "typescript"
+                                                        "svelte"
+                                                    ];
+                                                    rootPatterns = [
+                                                        "package.json"
+                                                        ".git"
+                                                        "vite.config.js"
+                                                        "vite.config.ts"
+                                                    ];
+                                                    settings.tailwindCSS.experimental.classRegex = [
+                                                        [
+                                                            ''/\*\s*tw\s*\*/\s*\[([\s\S]*?)\n\s*\]''
+                                                            ''["'`]([^"'`]*)["'`]''
+                                                        ]
+                                                    ];
                                                 };
                                             };
                                             "diagnostic.virtualText" = true;
