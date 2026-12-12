@@ -12,6 +12,7 @@
                         email = "sweatycircle439@439te.ch";
                         name = "SweatyCircle439";
                     };
+                    push.autoSetupRemote = "current";
                 };
             }).wrapper;
     };
