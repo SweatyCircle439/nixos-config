@@ -188,7 +188,6 @@
             gcc
             platformio
             docker
-            fuse2
             sops
             minio-client
             fzf
