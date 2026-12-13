@@ -24,6 +24,7 @@
                 };
                 serviceConfig.Type = "oneshot";
                 script = ''
+                    #!!! lang sh
                     set -euo pipefail
                     new=$(aws --endpoint-url http://localhost:9000 s3 cp s3://nix/deploy/${config.networking.hostName} -)
                     [ "$(readlink -f /run/current-system)" = "$new" ] && exit 0
@@ -31,6 +32,7 @@
                     nix copy --from "s3://nix?endpoint=localhost:9000&region=garage&scheme=http" "$new"
                     nix-env -p /nix/var/nix/profiles/system --set "$new"
                     "$new/bin/switch-to-configuration" switch
+                    #lang sh !!!
                 '';
             };
 

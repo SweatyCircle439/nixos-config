@@ -18,6 +18,7 @@
                 bash
             ];
             text = ''
+                # !!! lang sh
                 dir=/tmp/certify-$(uuidgen)
                 owner=$1
                 jwk_pass_file=$2
@@ -43,6 +44,7 @@
                         pk12util -d "sql:$1" -i ./cert.p12 -W ""
                     ' _ "$nssdb" "$user"
                 fi
+                # lang sh !!!
             '';
         };
     };
@@ -75,8 +77,10 @@
                         self.packages.${pkgs.stdenv.hostPlatform.system}.certify
                     ];
                     script = ''
+                        # !!! lang sh
                         (rm ./* || true)
                         certify ${cfg.user} ${config.sops.secrets.ca_jwk_pass.path}
+                        # lang sh !!!
                     '';
                 };
                 systemd.timers.certify = {

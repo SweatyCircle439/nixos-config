@@ -73,7 +73,9 @@
                     onSuccess = [ "wsvpn-netns.service" ];
                     path = with pkgs; [ iproute2 ];
                     script = ''
+                        # !!! lang sh
                         ${wsvpnExec} --mode=client --config=${wsvpnConfigClient}
+                        # lang sh !!!
                     '';
 
                     serviceConfig = {
@@ -95,6 +97,7 @@
                         RemainAfterExit = true;
                     };
                     script = ''
+                        # !!! lang sh
                         sleep 3
                         (ip netns del homerun || true)
                         ip netns add homerun
@@ -102,6 +105,7 @@
                         ip -n homerun addr add 192.168.3.2 peer 192.168.3.1 dev tun0
                         ip -n homerun link set tun0 up
                         ip -n homerun route add default dev tun0
+                        # lang sh !!!
                     '';
                     preStop = ''
                         (ip netns del homerun || true)
@@ -110,7 +114,9 @@
 
                 environment.systemPackages = lib.mkIf (cfg.mode == "client") [
                     (pkgs.writeShellScriptBin "homerun" ''
+                        # !!! lang sh
                         exec sudo ${pkgs.iproute2}/bin/ip netns exec homerun unshare -m sh -c 'mount -t tmpfs tmpfs /run/nscd && exec sudo -u "$0" -- "$@"' "$USER" "$@"
+                        # lang sh !!!
                     '')
                 ];
 
@@ -123,7 +129,9 @@
                         iproute2
                     ];
                     script = ''
+                        # !!! lang sh
                         ${wsvpnExec} --mode=server --config=${wsvpnConfigServer}
+                        # lang sh !!!
                     '';
                     serviceConfig = {
                         Type = "simple";

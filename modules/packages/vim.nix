@@ -52,6 +52,16 @@
                                         sha256 = "klUtok9i4suWAaQa2lE+ufrw9UPo8+I7fkMc9a7uv2g=";
                                     };
                                 })
+                                (pkgs.vimUtils.buildVimPlugin {
+                                    pname = "vim-NrrwRgn";
+                                    version = "unstable";
+                                    src = pkgs.fetchFromGitHub {
+                                        owner = "chrisbra";
+                                        repo = "NrrwRgn";
+                                        rev = "e6f29bd507903b587229c544d3e1eba3cc0f0a13";
+                                        sha256 = "Bc21IfVV5YpHMgXaCybOkwAy73pPjqjc1qaZi/SAFjo=";
+                                    };
+                                })
                             ];
                         };
                         customRC = ''
@@ -135,6 +145,7 @@
                                     };
                                 }
                             }"
+                            "!!! lang vim
                             let g:mapleader = " "
                             syntax on
 
@@ -242,6 +253,88 @@
                             let g:indentLine_color_gui = '#303446'
 
                             set clipboard=unnamedplus
+
+                            let g:nrrw_rgn_vert = 1
+                            let g:nrrw_rgn_wdth = 80
+                            function! NrrwSid() abort
+                                if exists('s:nrrw_sid') | return s:nrrw_sid | endif
+                                for l:line in split(execute('scriptnames'), "\n")
+                                    let l:id = matchstr(l:line, '^\s*\zs\d\+')
+                                    if l:id !=# "" && l:line =~? 'nrrwrgn' && exists('*<SNR>' . l:id . '_WriteNrrwRgn')
+                                        let s:nrrw_sid = l:id
+                                        return l:id
+                                    endif
+                                endfor
+                                return ""
+                            endfunction
+
+                            function! EditPart() abort
+                                let l:cur = line('.')
+                                let l:start = search('!!!\s*lang\s\+\w\+', 'bcnW')
+                                if !l:start
+                                    echo "Couldn't find lang marker" | return
+                                endif
+                                let l:ft = matchstr(getline(l:start), '!!!\s*lang\s\+\zs\w\+')
+
+                                let l:end = 0
+                                for l:n in range(l:start + 1, line('$'))
+                                    if getline(l:n) =~ 'lang\s\+' . l:ft . '\s*!!!'
+                                        let l:end = l:n | break
+                                    endif
+                                endfor
+                                if !l:end || l:end < l:cur
+                                    echo "Not in language subsection" | return
+                                endif
+
+                                let l:first = l:start + 1
+                                let l:last = l:end - 1
+                                if l:last < l:first
+                                    echo 'Empty subsection' | return
+                                endif
+
+                                let l:prefix = ""
+                                let l:min = -1
+                                for l:line in getline(l:first, l:last)
+                                    if l:line =~ '\S'
+                                        let l:ind = matchstr(l:line, '^\s*')
+                                        if l:min < 0 || strlen(l:ind) < 1
+                                            let l:min = strlen(l:ind)
+                                            let l:prefix = l:ind
+                                        endif
+                                    endif
+                                endfor
+
+                                execute l:first . ',' . l:last . 'NR'
+
+                                let l:plen = strlen(l:prefix)
+                                call setline(1, map(getline(1, '$'),
+                                    \ {_, v -> v =~ '\S' ? strpart(v, l:plen) : ""}))
+                                execute 'setlocal filetype=' . l:ft
+                                let b:inj_prefix = l:prefix
+                                setlocal nomodified
+                                autocmd! NrrwRgn1 BufWriteCmd <buffer>
+                                autocmd BufWriteCmd <buffer> call InjectedWrite()
+                            endfunction
+
+                            function! InjectedWrite() abort
+                                let l:sid = NrrwSid()
+                                if l:sid ==# ""
+                                    echoerr 'Could not find NrrwRgn' | return
+                                endif
+                                let l:dedented = getline(1, '$')
+                                let l:prefix = b:inj_prefix
+                                call setline(1, map(copy(l:dedented),
+                                    \ {_,v -> v =~ '\S' ? l:prefix . v : ""}))
+                                try
+                                    execute 'call <SNR>' . l:sid . '_WriteNrrwRgn(1)'
+                                finally
+                                    call setline(1, l:dedented)
+                                    setlocal nomodified
+                                endtry
+                            endfunction
+
+                            nnoremap <leader>o :call EditPart()<CR>
+                            " lang vim !!!
                         '';
                     };
                 };
