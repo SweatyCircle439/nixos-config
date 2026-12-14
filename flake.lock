@@ -227,6 +227,19 @@
         "type": "github"
       }
     },
+    "benedisoft-dist": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797183865,
+        "narHash": "sha256-hvAg4CSxu0ORIrZOGHPhnO3zguw1ek52QW+lp3TPS6k=",
+        "path": "/home/sweatycircle439/projects/dosdoos/dist",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/sweatycircle439/projects/dosdoos/dist",
+        "type": "path"
+      }
+    },
     "helium": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -603,6 +616,7 @@
         "electron-castlabs": "electron-castlabs",
         "flake-parts": "flake-parts_2",
         "fsel": "fsel",
+        "benedisoft-dist": "benedisoft-dist",
         "helium": "helium",
         "home-manager": "home-manager",
         "import-tree": "import-tree_2",
