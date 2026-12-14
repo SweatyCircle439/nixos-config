@@ -14,12 +14,13 @@
             self.nixosModules.host-nixinator
             self.nixosModules.hardware-nixinator
             self.nixosModules.disk-nixinator
-            (import ../../../lib/nixos-home.nix ../../../homes/nixinator/home.nix "sweatycircle439" inputs)
+            (import ../../../lib/nixos-home.nix self.homeConfigurations.nixinator "sweatycircle439" inputs)
 
             inputs.sops-nix.nixosModules.default
             inputs.home-manager.nixosModules.default
             inputs.disko.nixosModules.default
             inputs.preservation.nixosModules.default
+            inputs.stylix.nixosModules.stylix
 
             self.nixosModules.base-system
             self.nixosModules.wsvpn
@@ -28,6 +29,7 @@
             self.nixosModules.vieb-default
             self.nixosModules.networking-wireless
             self.nixosModules.desktop
+            self.nixosModules.stylix
         ];
     };
 
@@ -108,7 +110,7 @@
                     freecad
                     prismlauncher
                     vlc
-                    ghostty
+                    foot
                     chromium
                     self.packages.${pkgs.stdenv.hostPlatform.system}.vieb
                     self.packages.${pkgs.stdenv.hostPlatform.system}.spotify
@@ -157,6 +159,7 @@
             sops
             fzf
             awscli2
+            btop
         ];
 
         #  boot.extraModprobeConfig = ''
