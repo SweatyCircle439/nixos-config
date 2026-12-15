@@ -1,174 +1,209 @@
 {
     self,
+    inputs,
     ...
 }:
 
 {
     flake.homeModules.desktop =
-        { lib, pkgs, ... }:
+        {
+            lib,
+            pkgs,
+            config,
+            ...
+        }:
 
         let
-            mod = "SUPER";
+            mod = "Mod4";
 
-            mkBind = key: action: {
-                _args = [
-                    (builtins.concatStringsSep " + " key)
-                    (lib.generators.mkLuaInline action)
-                ];
-            };
-            mkMonitor = output: x: y: scale: {
-                _args = [
-                    {
-                        output = output;
-                        mode = "preferred";
-                        position = "${toString x}x${toString y}";
-                        scale = toString scale;
-                    }
-                ];
-            };
-            mkConfig = configuration: [
-                {
-                    _args = [ configuration ];
-                }
-            ];
-
-            dspExec = cmd: "hl.dsp.exec_cmd(\"${cmd}\")";
-            dspFocusWorkspace = ws: "hl.dsp.focus({ workspace = ${toString ws} })";
-            dspFocusDirection = dir: "hl.dsp.focus({ direction = \"${dir}\" })";
-            dspMoveToWorkspace = ws: "hl.dsp.window.move({ workspace = ${toString ws} })";
-            dspSetMaster = "hl.dsp.layout(\"swapwithmaster\")";
-            dspClose = "hl.dsp.window.close()";
+            menu =
+                items: repeat:
+                let
+                    conf = (
+                        pkgs.writeText "config.yaml" (
+                            lib.generators.toYAML { } {
+                                anchor = "top-right";
+                                font = config.stylix.fonts.monospace.name;
+                                background = config.lib.stylix.colors.withHashtag.base00;
+                                color = config.lib.stylix.colors.withHashtag.base05;
+                                border = config.lib.stylix.colors.withHashtag.base0D;
+                                separator = " > ";
+                                corner_r = 0;
+                                padding = 10;
+                                border_width = 1;
+                                margin_right = 10;
+                                margin_top = 10;
+                                menu =
+                                    if repeat then
+                                        map (item: {
+                                            cmd = "sh -c \"${item.cmd} ; $SELF\"";
+                                            desc = item.desc;
+                                            key = item.key;
+                                        }) items
+                                    else
+                                        items;
+                            }
+                        )
+                    );
+                in
+                "exec ${
+                    lib.getExe (
+                        inputs.wrappers.lib.wrapPackage {
+                            inherit pkgs;
+                            package = pkgs.wlr-which-key;
+                            runtimeInputs = [
+                                config.stylix.fonts.monospace.package
+                                pkgs.coreutils
+                            ];
+                            args = [
+                                conf
+                            ];
+                            preHook = ''
+                                # !!! lang sh
+                                export SELF="$0";
+                                export PID="$$";
+                                sh -c "sleep 2; kill $PID" &
+                                # lang sh !!!
+                            '';
+                        }
+                    )
+                }";
+            system = pkgs.stdenv.hostPlatform.system;
+            shift = lib.replaceStrings (lib.stringToCharacters "1234567890") (
+                lib.stringToCharacters "!@#$%^&*()"
+            );
         in
         {
-            stylix.targets.hyprland.enable = false;
-            stylix.targets.hyprlock.enable = false;
-            # home.pointerCursor = {
-            #     gtk.enable = true;
-            #     package = pkgs.bibata-cursors;
-            #     name = "Bibate-Modern-Classic";
-            #     size = 16;
-            # };
-            # gtk = {
-            #     enable = true;
-            #     theme = {
-            #         package = pkgs.flat-remix-gtk;
-            #         name = "Flat-Remix-GTK-Grey-Darkest";
-            #     };
-
-            #     iconTheme = {
-            #         package = pkgs.adwaita-icon-theme;
-            #         name = "Adwaita";
-            #     };
-
-            #     font = {
-            #         name = "JetBrainsMono Nerd Font";
-            #         size = 11;
-            #     };
-            # };
-            # dconf.enable = true;
-            # dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
-            xdg.portal = {
-                enable = true;
-                extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-                config.hyprland = {
-                    default = [
-                        "hyprland"
-                        "gtk"
-                    ];
-                };
-            };
             wayland.windowManager.sway.enable = true;
             wayland.windowManager.sway.config = {
-                "Mod4+space" = "exec = ${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.applications}";
-            };
-            wayland.windowManager.hyprland.settings = {
-                config = mkConfig {
-                    general = {
-                        gaps_in = 2;
-                        gaps_out = 5;
-                        border_size = 1;
-                        layout = "master";
-                    };
-                    master = {
-                        mfact = 0.6;
-                    };
-                    animations.enabled = false;
-                    decoration = {
-                        shadow.enabled = false;
-                        blur.enabled = false;
-                    };
-                    input = {
-                        natural_scroll = true;
-                    };
-                    cursor = {
-                        inactive_timeout = 0.01;
-                    };
+                keybindings = {
+                    "${mod}+space" = menu [
+                        {
+                            cmd = lib.getExe self.packages.${system}.vieb;
+                            desc = "Vieb";
+                            key = "f";
+                        }
+                        {
+                            cmd = lib.getExe pkgs.kitty;
+                            desc = "Kitty";
+                            key = "q";
+                        }
+                        {
+                            desc = "Media";
+                            key = "m";
+                            submenu = [
+                                {
+                                    cmd = lib.getExe self.packages.${system}.spotify;
+                                    desc = "Spotify";
+                                    key = "s";
+                                }
+                            ];
+                        }
+                    ] false;
+                    "${mod}+s" = menu [
+                        {
+                            cmd = "swayosd-client --output-volume raise";
+                            desc = "Volume up";
+                            key = "k";
+                        }
+                        {
+                            cmd = "swayosd-client --output-volume lower";
+                            desc = "Volume down";
+                            key = "j";
+                        }
+                    ] true;
+                    "${mod}+w" = menu (
+                        [
+                            {
+                                key = "d";
+                                desc = "Kill window";
+                                cmd = "swaymsg kill";
+                            }
+                            {
+                                key = "w";
+                                desc = "Next workspace";
+                                cmd = "swaymsg workspace next_on_output";
+                            }
+                            {
+                                key = "b";
+                                desc = "Previous workspace";
+                                cmd = "swaymsg workspace prev_on_output";
+                            }
+                            {
+                                key = "W";
+                                desc = "Move to next workspace";
+                                cmd = "swaymsg move to workspace next_on_output ; swaymsg workspace next_on_output";
+                            }
+                            {
+                                key = "B";
+                                desc = "Move to previous workspace";
+                                cmd = "swaymsg move to workspace prev_on_output ; swaymsg workspace prev_on_output";
+                            }
+                            {
+                                key = "h";
+                                desc = "Move 1 window left";
+                                cmd = "swaymsg focus left";
+                            }
+                            {
+                                key = "j";
+                                desc = "Move 1 window down";
+                                cmd = "swaymsg focus down";
+                            }
+                            {
+                                key = "k";
+                                desc = "Move 1 window up";
+                                cmd = "swaymsg focus up";
+                            }
+                            {
+                                key = "l";
+                                desc = "Move 1 window right";
+                                cmd = "swaymsg focus right";
+                            }
+                            {
+                                key = "H";
+                                desc = "Move window left";
+                                cmd = "swaymsg move left";
+                            }
+                            {
+                                key = "J";
+                                desc = "Move window down";
+                                cmd = "swaymsg move down";
+                            }
+                            {
+                                key = "K";
+                                desc = "Move window up";
+                                cmd = "swaymsg move up";
+                            }
+                            {
+                                key = "L";
+                                desc = "Move window right";
+                                cmd = "swaymsg move right";
+                            }
+                        ]
+                        ++ lib.genList (i: {
+                            key = toString (i + 1);
+                            desc = "Workspace ${toString (i + 1)}";
+                            cmd = "swaymsg workspace ${toString (i + 1)}";
+                        }) 9
+                        ++ lib.genList (i: {
+                            key = shift (toString (i + 1));
+                            desc = "Move to workspace ${toString (i + 1)}";
+                            cmd = "swaymsg move to workspace ${toString (i + 1)} ; swaymsg workspace ${toString (i + 1)}";
+                        }) 9
+                    ) false;
+                    "${mod}+shift+r" = "reload";
                 };
-                monitor = [
-                    (mkMonitor "eDP-1" 0 0 1)
+                startup = [
+                    { command = "swayosd-server"; }
                 ];
-                bind = [
-                    (mkBind [ mod "F" ] (dspExec "vieb"))
-                    (mkBind [ mod "Q" ] (dspExec "ghostty"))
-                    (mkBind [ mod "H" ] (dspFocusDirection "left"))
-                    (mkBind [ mod "J" ] (dspFocusDirection "down"))
-                    (mkBind [ mod "K" ] (dspFocusDirection "up"))
-                    (mkBind [ mod "L" ] (dspFocusDirection "right"))
-                    (mkBind [ mod "I" ] dspSetMaster)
-                    (mkBind [ mod "D" ] dspClose)
-                    (mkBind [ mod "RETURN" ] (dspExec "hyprlock"))
-                    (mkBind [ "XF86AudioRaiseVolume" ] (dspExec "swayosd-client --output-volume raise"))
-                    (mkBind [ "XF86AudioLowerVolume" ] (dspExec "swayosd-client --output-volume lower"))
-                    (mkBind [ "XF86AudioMute" ] (dspExec "swayosd-client --output-volume mute-toggle"))
-                ]
-                ++ (
-                    # workspaces
-                    # binds $mod + [shift +] {1..9} to [move to] workspace {1..9}
-                    builtins.concatLists (
-                        builtins.genList (
-                            i:
-                            let
-                                ws = i + 1;
-                            in
-                            [
-                                (mkBind [ mod "code:1${toString i}" ] (dspFocusWorkspace ws))
-                                (mkBind [ mod "SHIFT" "code:1${toString i}" ] (dspMoveToWorkspace ws))
-                            ]
-                        ) 9
-                    )
-                );
-                on = {
-                    _args = [
-                        "hyprland.start"
-                        (lib.generators.mkLuaInline ''
-                            function()
-                                hl.exec_cmd("swayosd-server")
-                            end
-                        '')
-                    ];
-                };
             };
-            # programs.hyprlock.enable = true;
-            # programs.hyprlock.settings = {
-            #     general = {
-            #         hide_cursor = true;
-            #         ignore_empty_input = true;
-            #     };
-            #     animations.enabled = false;
-            #     input-field = [
-            #         {
-            #             size = "200, 50";
-            #             position = "0, -80";
-            #             monitor = "";
-            #             dots_center = true;
-            #             fade_on_empty = false;
-            #             font_color = "rgb(255, 255, 255)";
-            #             inner_color = "rgb(0, 0, 0)";
-            #             outer_color = "rgb(255, 255, 255)";
-            #             outline_thickness = 1;
-            #             shadow_passes = 0;
-            #         }
-            #     ];
-            # };
+            programs.kitty.enable = true;
+            programs.btop.enable = true;
+            programs.btop.settings = {
+                vim_keys = true;
+                graph_symbol = "tty";
+            };
+            programs.yazi.enable = true;
+            programs.opencode.enable = true;
         };
 }

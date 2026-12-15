@@ -42,6 +42,8 @@
             nerd-fonts.jetbrains-mono
         ];
 
-        environment.systemPackages = [ pkgs.swayosd ];
+        environment.systemPackages = with pkgs; [
+            swayosd
+        ];
     };
 }
