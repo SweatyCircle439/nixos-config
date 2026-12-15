@@ -16,7 +16,7 @@
         let
             mod = "Mod4";
 
-            menu =
+            submenu =
                 items: repeat:
                 let
                     conf = (
@@ -46,28 +46,27 @@
                         )
                     );
                 in
-                "exec ${
-                    lib.getExe (
-                        inputs.wrappers.lib.wrapPackage {
-                            inherit pkgs;
-                            package = pkgs.wlr-which-key;
-                            runtimeInputs = [
-                                config.stylix.fonts.monospace.package
-                                pkgs.coreutils
-                            ];
-                            args = [
-                                conf
-                            ];
-                            preHook = ''
-                                # !!! lang sh
-                                export SELF="$0";
-                                export PID="$$";
-                                sh -c "sleep 2; kill $PID" &
-                                # lang sh !!!
-                            '';
-                        }
-                    )
-                }";
+                lib.getExe (
+                    inputs.wrappers.lib.wrapPackage {
+                        inherit pkgs;
+                        package = pkgs.wlr-which-key;
+                        runtimeInputs = [
+                            config.stylix.fonts.monospace.package
+                            pkgs.coreutils
+                        ];
+                        args = [
+                            conf
+                        ];
+                        preHook = ''
+                            # !!! lang sh
+                            export SELF="$0";
+                            export PID="$$";
+                            sh -c "sleep 2; kill $PID" &
+                            # lang sh !!!
+                        '';
+                    }
+                );
+            menu = items: repeat: "exec ${submenu items repeat}";
             system = pkgs.stdenv.hostPlatform.system;
             shift = lib.replaceStrings (lib.stringToCharacters "1234567890") (
                 lib.stringToCharacters "!@#$%^&*()"
@@ -79,7 +78,7 @@
                 keybindings = {
                     "${mod}+space" = menu [
                         {
-                            cmd = lib.getExe self.packages.${system}.vieb;
+                            cmd = "vieb";
                             desc = "Vieb";
                             key = "f";
                         }
@@ -102,16 +101,53 @@
                     ] false;
                     "${mod}+s" = menu [
                         {
-                            cmd = "swayosd-client --output-volume raise";
-                            desc = "Volume up";
-                            key = "k";
+                            cmd = submenu [
+                                {
+                                    cmd = "swayosd-client --output-volume raise";
+                                    desc = "Volume up";
+                                    key = "k";
+                                }
+                                {
+                                    cmd = "swayosd-client --output-volume lower";
+                                    desc = "Volume down";
+                                    key = "j";
+                                }
+                            ] true;
+                            key = "s";
+                            desc = "+Sound";
                         }
                         {
-                            cmd = "swayosd-client --output-volume lower";
-                            desc = "Volume down";
-                            key = "j";
+                            submenu = [
+                                {
+                                    cmd = "systemctl suspend";
+                                    desc = "Suspend";
+                                    key = "s";
+                                }
+                                {
+                                    cmd = "shutdown now";
+                                    desc = "Shut down";
+                                    key = "q";
+                                }
+                                {
+                                    cmd = "reboot";
+                                    desc = "Reboot";
+                                    key = "r";
+                                }
+                                {
+                                    cmd = "swaylock";
+                                    desc = "Lock";
+                                    key = "l";
+                                }
+                                {
+                                    cmd = "swaylock ; systemctl suspend";
+                                    desc = "Lock & Suspend";
+                                    key = "L";
+                                }
+                            ];
+                            key = "p";
+                            desc = "Power";
                         }
-                    ] true;
+                    ] false;
                     "${mod}+w" = menu (
                         [
                             {
@@ -205,5 +241,14 @@
             };
             programs.yazi.enable = true;
             programs.opencode.enable = true;
+            programs.swaylock.enable = true;
+            programs.swaylock.package = pkgs.swaylock-effects;
+            programs.swaylock.settings = {
+                clock = true;
+                timestr = "%H:%M";
+                datestr = "%a, %d %b";
+
+                # fade-in = 0.1;
+            };
         };
 }

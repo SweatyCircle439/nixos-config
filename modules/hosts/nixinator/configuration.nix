@@ -112,7 +112,6 @@
                     vlc
                     foot
                     chromium
-                    self.packages.${pkgs.stdenv.hostPlatform.system}.vieb
                     self.packages.${pkgs.stdenv.hostPlatform.system}.spotify
                 ];
         };

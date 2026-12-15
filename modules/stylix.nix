@@ -19,6 +19,6 @@
                 name = "Noto Color Emoji";
             };
         };
-        stylix.opacity.terminal = 0.8;
+        # stylix.opacity.terminal = 0.0;
     };
 }
