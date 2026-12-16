@@ -25,6 +25,10 @@
     inputs.fsel.url = "github:Mjoyufull/fsel";
     inputs.nix-css.url = "github:ursi/nix-css";
     inputs.stylix.url = "github:nix-community/stylix/release-26.11";
+    inputs.benedisoft-dist = {
+        url = "path:/home/sweatycircle439/projects/dosdoos/dist";
+        flake = false;
+    };
     outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
     # outputs = { self, nixpkgs, sops-nix, nix-minecraft, home-manager, ... }@attrs:
