@@ -139,8 +139,8 @@
                                     key = "l";
                                 }
                                 {
-                                    cmd = "swaylock ; systemctl suspend";
-                                    desc = "Lock & Suspend";
+                                    cmd = "swaylock -f ; swaymsg exec \"systemctl suspend\"";
+                                    desc = "Lock + Suspend";
                                     key = "L";
                                 }
                             ];

@@ -117,7 +117,7 @@
                                         code-fg = scheme.base05;
                                         code-bg = scheme.base01;
                                         code-command = scheme.base0D;
-                                        placeholder-text = scheme.base01;
+                                        placeholder-text = scheme.base03;
                                         special-page-element-bg = scheme.base01;
                                         special-page-element-border = scheme.base03;
                                         input-unfocussed = scheme.base01;
