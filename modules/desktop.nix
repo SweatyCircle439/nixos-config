@@ -5,14 +5,15 @@
 
         # Enable the Cinnamon Desktop Environment.
         # services.xserver.displayManager.lightdm.enable = true;
-        programs.hyprland.enable = true;
-        programs.hyprland.withUWSM = true;
+        security.polkit.enable = true;
+        programs.sway.enable = true;
+        # programs.hyprland.withUWSM = true;
         environment.pathsToLink = [
             "/share/xdg-desktop-portal"
             "/share/applications"
         ];
         programs.dconf.enable = true;
-        services.displayManager.defaultSession = "hyprland";
+        services.displayManager.defaultSession = "sway";
 
         # Configure keymap in X11
         services.xserver.xkb = {
@@ -41,6 +42,8 @@
             nerd-fonts.jetbrains-mono
         ];
 
-        environment.systemPackages = [ pkgs.swayosd ];
+        environment.systemPackages = with pkgs; [
+            swayosd
+        ];
     };
 }

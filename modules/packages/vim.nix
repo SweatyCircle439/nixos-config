@@ -6,9 +6,7 @@
         let
             pkgs = import inputs.nixpkgs {
                 inherit system;
-                config.allowUnfree = true;
-            };
-        in
+                config.allowUnfree = true; }; in
         {
             packages.vim = inputs.wrappers.lib.wrapPackage {
                 inherit pkgs;
@@ -173,13 +171,6 @@
                                 \   'marker':  ['fg', 'Keyword'],
                                 \   'spinner': ['fg', 'Label'],
                                 \   'header':  ['fg', 'Comment'] }
-                            augroup CocDiagnosticHighlights
-                                autocmd!
-                                autocmd ColorScheme,User CocNvimInit highlight CocErrorHighlight gui=underline guisp=#ff0000
-                                autocmd ColorScheme,User CocNvimInit highlight CocWarningHighlight gui=underline guisp=#eeaa00
-                                autocmd ColorScheme,User CocNvimInit highlight CocInfoHighlight gui=underline guisp=#0000ff
-                                autocmd ColorScheme,User CocNvimInit highlight CocHintHighlight gui=underline guisp=#ffff00
-                            augroup END
 
                             let g:vim_svelte_plugin_use_typescript = 1
                             let g:vim_svelte_plugin_load_full_syntax = 1
@@ -251,6 +242,8 @@
                             " let g:indent_guides_guide_size = 1
                             let g:indentLine_char = '┇'
                             let g:indentLine_color_gui = '#303446'
+                            set foldmethod=indent
+                            set foldlevelstart=99
 
                             set clipboard=unnamedplus
 
