@@ -26,7 +26,7 @@
                                 font = config.stylix.fonts.monospace.name;
                                 background = config.lib.stylix.colors.withHashtag.base00;
                                 color = config.lib.stylix.colors.withHashtag.base05;
-                                border = config.lib.stylix.colors.withHashtag.base0D;
+                                border = config.lib.stylix.colors.withHashtag.base03;
                                 separator = " > ";
                                 corner_r = 0;
                                 padding = 10;
@@ -231,6 +231,7 @@
                 };
                 startup = [
                     { command = "swayosd-server"; }
+                    { command = "waybar"; }
                 ];
             };
             programs.kitty.enable = true;

@@ -141,7 +141,7 @@
         environment.systemPackages = with pkgs; [
             uwsm
             self.packages.${pkgs.stdenv.hostPlatform.system}.fsel
-            self.packages.${pkgs.stdenv.hostPlatform.system}.vim
+            (self.lib.mkVim pkgs config.lib.stylix.colors.withHashtag)
             wget
             self.packages.${pkgs.stdenv.hostPlatform.system}.git
             gh
