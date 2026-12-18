@@ -29,6 +29,10 @@
         url = "path:/home/sweatycircle439/projects/dosdoos/dist";
         flake = false;
     };
+    inputs.nvf = {
+        url = "github:notashelf/nvf";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
     outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
     # outputs = { self, nixpkgs, sops-nix, nix-minecraft, home-manager, ... }@attrs:
