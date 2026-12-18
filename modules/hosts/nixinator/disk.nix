@@ -95,6 +95,9 @@
                         "projects"
                         "nixos-config"
                         ".config/github-copilot"
+                        ".steam"
+                        ".local/share/Stream"
+                        ".platformio"
                     ];
                     files = [
                         ".zsh_history"

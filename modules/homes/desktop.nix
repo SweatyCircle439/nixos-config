@@ -250,5 +250,22 @@
 
                 # fade-in = 0.1;
             };
+            programs.waybar.enable = true;
+            programs.waybar.style = ''
+                @import "${
+                    (inputs.nix-css { system = system; } (
+                        let
+                            scheme = config.lib.stylix.colors.withHashtag;
+                        in
+                        {
+                            rules = {
+                                "#workspaces" = {
+                                    background-color = scheme.base01;
+                                };
+                            };
+                        }
+                    )).bundle
+                }/main.css";
+            '';
         };
 }
