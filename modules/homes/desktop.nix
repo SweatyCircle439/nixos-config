@@ -25,9 +25,9 @@
                                 anchor = "top-right";
                                 font = config.stylix.fonts.monospace.name;
                                 background = config.lib.stylix.colors.withHashtag.base00;
-                                color = config.lib.stylix.colors.withHashtag.base05;
+                                color = config.lib.stylix.colors.withHashtag.base0D;
                                 border = config.lib.stylix.colors.withHashtag.base03;
-                                separator = " > ";
+                                separator = ">";
                                 corner_r = 0;
                                 padding = 10;
                                 border_width = 1;
@@ -233,7 +233,18 @@
                     { command = "swayosd-server"; }
                     { command = "waybar"; }
                 ];
+                input = {
+                    "type:touchpad" = {
+                        tap = "enabled";
+                        natural_scroll = "enabled";
+                        dwt = "disabled";
+                    };
+                };
+                bars = [ ];
             };
+            wayland.windowManager.sway.extraConfig = ''
+                default_border pixel 2
+            '';
             programs.kitty.enable = true;
             programs.btop.enable = true;
             programs.btop.settings = {

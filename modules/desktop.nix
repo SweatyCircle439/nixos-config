@@ -1,7 +1,12 @@
 {
-    flake.nixosModules.desktop = { pkgs, ... }: {
+    lib,
+    ...
+}:
+
+{
+    flake.nixosModules.desktop = { pkgs, config, ... }: {
         # Enable the X11 windowing system.
-        services.xserver.enable = true;
+        # services.xserver.enable = true;
 
         # Enable the Cinnamon Desktop Environment.
         # services.xserver.displayManager.lightdm.enable = true;
@@ -13,7 +18,7 @@
             "/share/applications"
         ];
         programs.dconf.enable = true;
-        services.displayManager.defaultSession = "sway";
+        # services.displayManager.defaultSession = "sway";
 
         # Configure keymap in X11
         services.xserver.xkb = {
@@ -45,5 +50,15 @@
         environment.systemPackages = with pkgs; [
             swayosd
         ];
+
+        services.greetd = {
+            enable = true;
+            settings = {
+                default_session = {
+                    command = /* sh */"${lib.getExe pkgs.tuigreet} --time --cmd sway --greeting \"{{ (~_~) }}\" --background doom";
+                    user = "greeter";
+                };
+            };
+        };
     };
 }

@@ -59,7 +59,7 @@
         '';
 
         # Enable the KDE Desktop Environment.
-        services.displayManager.sddm.enable = true;
+        # services.displayManager.sddm.enable = true;
         # services.desktopManager.plasma6.enable = false;
 
         # Enable touchpad support (enabled default in most desktopManager).
