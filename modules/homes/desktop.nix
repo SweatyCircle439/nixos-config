@@ -23,9 +23,9 @@
                         pkgs.writeText "config.yaml" (
                             lib.generators.toYAML { } {
                                 anchor = "top-right";
-                                font = config.stylix.fonts.monospace.name;
+                                font = "${config.stylix.fonts.monospace.name} 10.5";
                                 background = config.lib.stylix.colors.withHashtag.base00;
-                                color = config.lib.stylix.colors.withHashtag.base0D;
+                                color = config.lib.stylix.colors.withHashtag.base0B;
                                 border = config.lib.stylix.colors.withHashtag.base03;
                                 separator = ">";
                                 corner_r = 0;
@@ -95,6 +95,27 @@
                                     cmd = lib.getExe self.packages.${system}.spotify;
                                     desc = "Spotify";
                                     key = "s";
+                                }
+                            ];
+                        }
+                        {
+                            desc = "Games";
+                            key = "g";
+                            submenu = [
+                                {
+                                    cmd = "steam";
+                                    desc = "Steam";
+                                    key = "s";
+                                }
+                                {
+                                    cmd = "prismlauncher";
+                                    desc = "Minecraft";
+                                    key = "m";
+                                }
+                                {
+                                    cmd = "flatpak run org.vinegarhq.Sober";
+                                    desc = "Roblox";
+                                    key = "r";
                                 }
                             ];
                         }
@@ -238,6 +259,8 @@
                         tap = "enabled";
                         natural_scroll = "enabled";
                         dwt = "disabled";
+                        click_method = "clickfinger";
+                        tap_button_map = "lrm";
                     };
                 };
                 bars = [ ];

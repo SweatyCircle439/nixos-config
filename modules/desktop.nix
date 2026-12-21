@@ -55,7 +55,7 @@
             enable = true;
             settings = {
                 default_session = {
-                    command = /* sh */"${lib.getExe pkgs.tuigreet} --time --cmd sway --greeting \"{{ (~_~) }}\" --background doom";
+                    command = /* sh */ "${lib.getExe pkgs.tuigreet} --time --cmd sway --greeting \"{{ (~_~) }}\" --background doom";
                     user = "greeter";
                 };
             };

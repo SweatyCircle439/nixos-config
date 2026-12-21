@@ -81,12 +81,14 @@
             enable = true;
 
             preserveAt."/persistent" = {
-                directories = [ ];
+                directories = [
+                    "/var/lib/flatpak"
+                ];
                 files = [
-                    {
-                        file = "/etc/machine-id";
-                        inInitrd = true;
-                    }
+                    # {
+                    #     file = "/etc/machine-id";
+                    #     inInitrd = true;
+                    # }
                 ];
                 users.sweatycircle439 = {
                     directories = [
@@ -98,6 +100,9 @@
                         ".steam"
                         ".local/share/Stream"
                         ".platformio"
+                        ".local/share/PrismLauncher"
+                        ".var/app"
+                        ".local/share/flatpak"
                     ];
                     files = [
                         ".zsh_history"
