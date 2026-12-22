@@ -98,7 +98,7 @@
                         "nixos-config"
                         ".config/github-copilot"
                         ".steam"
-                        ".local/share/Stream"
+                        ".local/share/Steam"
                         ".platformio"
                         ".local/share/PrismLauncher"
                         ".var/app"
