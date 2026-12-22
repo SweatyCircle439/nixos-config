@@ -56,6 +56,13 @@
         programs.ssh.extraConfig = ''
             AddKeysToAgent yes
             IdentityFile ${config.sops.secrets.ssh_key_global.path}
+            Host dc0n1
+                Hostname ssh.439te.ch
+                Port 49152
+            Host git
+                Hostname 127.0.0.1
+                Port 23231
+                ProxyJump dc0n1
         '';
 
         # Enable the KDE Desktop Environment.
